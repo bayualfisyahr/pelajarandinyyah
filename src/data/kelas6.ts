@@ -1760,7 +1760,7 @@ export const kelas6Data: ClassConfig = {
     {
       id: 'bahasa-arab-6',
       title: 'Bahasa Arab',
-      subtitle: 'Sekolahku, Bilangan 11–20 & Kaidah Laisa',
+      subtitle: 'Sekolahku, Bilangan 11–20, Laisa & Latihan SAS',
       icon: 'languages',
       color: 'violet',
       units: [
@@ -1886,73 +1886,105 @@ export const kelas6Data: ClassConfig = {
                       ]
                     },
                     {
-                      label: 'Pola Pertanyaan Penting',
+                      label: 'Pola Kalimat & Kosakata Kunci Ujian',
                       lines: [
-                        { arabic: 'أَيْنَ مَدْرَسَتُكَ؟', latin: 'Aina madrasatuka?', text: 'Di mana sekolahmu? → Jawab: مَدْرَسَتِي فِي الْقَرْيَةِ' },
-                        { arabic: 'كَمْ فَصْلًا فِي مَدْرَسَتِكَ؟', latin: 'Kam fashlan fî madrasatika?', text: 'Berapa kelas di sekolahmu? → Jawab: فِي مَدْرَسَتِي سِتَّةُ فُصُوْلٍ' },
+                        { arabic: 'أَيْنَ مَدْرَسَتُكَ؟', latin: 'Aina madrasatuka?', text: 'Di mana sekolahmu? → Jawab: مَدْرَسَتِي فِي الْقَرْيَةِ (di desa)' },
+                        { arabic: 'كَمْ فَصْلًا فِي مَدْرَسَتِكَ؟', latin: 'Kam fashlan fî madrasatika?', text: 'Berapa kelas di sekolahmu? → Jawab: فِي مَدْرَسَتِي سِتَّةُ فُصُوْلٍ (6 kelas)' },
+                        { arabic: 'مَدْرَسَتِي كَبِيْرَةٌ وَوَاسِعَةٌ', latin: 'madrasatî kabîratun wa wâsi‘atun', text: 'Sekolahku besar dan luas (memakai akhiran muannats ـةٌ)' },
+                        { arabic: 'فِي فَصْلِي عَشَرَةُ مَكَاتِبَ وَعِشْرُوْنَ كُرْسِيًّا', latin: 'fî fashlî ‘asyaratu makâtiba wa ‘isyrûna kursiyyan', text: 'Di kelasku ada 10 meja dan 20 kursi (عَشَرَةُ كُرْسِيًّا = sepuluh kursi)' },
+                        { arabic: 'فِي الْمَدِيْنَةِ', latin: 'fil-madînati', text: 'Di kota (lawan dari فِي الْقَرْيَةِ = di desa)' },
+                        { arabic: 'فِي الْمَيْدَانِ', latin: 'fil-maydâni', text: 'Di lapangan' },
                         { arabic: 'هَلْ أَنْتَ تِلْمِيْذٌ فِي الْمَدْرَسَةِ؟', latin: 'Hal anta tilmîdzun...', text: 'Apakah kamu murid? → Jawaban diawali نَعَمْ (Ya)' }
                       ]
                     }
                   ],
-                  highlight: 'أَيْنَ = di mana • كَمْ = berapa • هَلْ = apakah (dijawab نَعَمْ / لَا)',
+                  highlight: 'أَيْنَ = di mana • كَمْ = berapa • كَبِيْرَةٌ وَوَاسِعَةٌ = besar dan luas',
                   visual: 'arabic6-sekolah',
-                  mascotTip: 'Jika jawaban diawali نَعَمْ (Ya), maka pertanyaannya memakai kata tanya هَلْ (Apakah)!'
+                  mascotTip: 'Perhatikan sifat untuk مَدْرَسَتِي wajib berakhiran ta marbuthah (ـةٌ): كَبِيْرَةٌ وَوَاسِعَةٌ, BUKAN طَوِيْلٌ وَوَاسِعٌ!'
                 },
                 {
                   id: 's3',
                   kind: 'choice',
-                  prompt: 'Berdasarkan teks cerita مَدْرَسَتِيْ, jawaban yang tepat untuk pertanyaan أَيْنَ مَدْرَسَتُكَ؟ (Di mana sekolahmu?) adalah ...',
+                  prompt: 'Pertanyaan أَيْنَ مَدْرَسَتُكَ؟ artinya adalah ...',
                   options: [
-                    'مَدْرَسَتِي فِي الْقَرْيَةِ',
-                    'مَدْرَسَتِي فِي الْمَدِيْنَةِ',
-                    'مَدْرَسَتِي فِي السُّوْقِ'
+                    'Di mana sekolahmu?',
+                    'Berapa kelas di sekolahmu?',
+                    'Apa nama sekolahmu?',
+                    'Siapa gurumu?'
                   ],
                   correctIndex: 0,
-                  explanation: 'Dalam naskah disebutkan: هَذِهِ مَدْرَسَتِي، مَدْرَسَتِي فِي الْقَرْيَةِ (Sekolahku di desa).'
+                  explanation: 'Kata tanya أَيْنَ berarti "di mana", dan مَدْرَسَتُكَ berarti "sekolahmu". Jadi أَيْنَ مَدْرَسَتُكَ؟ = Di mana sekolahmu?'
                 },
                 {
                   id: 's4',
-                  kind: 'match',
-                  prompt: 'Pasangkan kosakata sekolah dengan artinya!',
-                  pairs: [
-                    { id: 'ba6-1', left: 'سَبُّوْرَةٌ', right: 'Papan tulis' },
-                    { id: 'ba6-2', left: 'خِزَانَةٌ', right: 'Lemari' },
-                    { id: 'ba6-3', left: 'مَكَاتِبُ', right: 'Meja-meja (jamak)' },
-                    { id: 'ba6-4', left: 'تَلَامِيذُ', right: 'Murid-murid' }
+                  kind: 'choice',
+                  prompt: 'Jawaban yang tepat untuk pertanyaan أَيْنَ مَدْرَسَتُكَ؟ berdasarkan naskah adalah ...',
+                  options: [
+                    'مَدْرَسَتِي فِي الْمَدِيْنَةِ',
+                    'مَدْرَسَتِي فِي الْمَيْدَانِ',
+                    'مَدْرَسَتِي فِي الْقَرْيَةِ',
+                    'مَدْرَسَتِي طَوِيْلٌ وَوَاسِعٌ'
                   ],
-                  explanation: 'Mantap! Kosakata Pelajaran 1 sudah kamu kuasai.'
+                  correctIndex: 2,
+                  explanation: 'Dalam naskah disebutkan: هَذِهِ مَدْرَسَتِي، مَدْرَسَتِي فِي الْقَرْيَةِ (Sekolahku di desa).'
                 },
                 {
                   id: 's5',
-                  kind: 'arrange',
-                  prompt: 'Susun kata berikut menjadi kalimat: “Ini sekolahku di desa.”',
-                  correctTokens: ['هَذِهِ', 'مَدْرَسَتِي', 'فِي', 'الْقَرْيَةِ'],
-                  explanation: 'Susunan yang tepat adalah: هَذِهِ مَدْرَسَتِي فِي الْقَرْيَةِ.'
+                  kind: 'choice',
+                  prompt: 'Berdasarkan bacaan Sekolahku, jawaban untuk كَمْ فَصْلًا فِي مَدْرَسَتِكَ؟ adalah ...',
+                  options: [
+                    'خَمْسَةُ فُصُوْلٍ',
+                    'سِتَّةُ فُصُوْلٍ',
+                    'عَشَرَةُ فُصُوْلٍ',
+                    'عِشْرُوْنَ فَصْلًا'
+                  ],
+                  correctIndex: 1,
+                  explanation: 'Dalam naskah disebutkan: فِي مَدْرَسَتِي سِتَّةُ فُصُوْلٍ (Di sekolahku ada enam kelas).'
                 },
                 {
                   id: 's6',
                   kind: 'choice',
-                  prompt: 'Berdasarkan teks cerita مَدْرَسَتِيْ, berapa jumlah kelas di sekolahku dan jumlah kursi di kelasku?',
+                  prompt: 'Kalimat bahasa Arab yang tepat untuk “Sekolahku besar dan luas” adalah ...',
                   options: [
-                    '4 kelas dan 10 kursi',
-                    '6 kelas (سِتَّةُ فُصُوْلٍ) dan 20 kursi (عِشْرُوْنَ كُرْسِيًّا)',
-                    '10 kelas dan 6 kursi',
-                    '12 kelas dan 20 meja'
+                    'مَدْرَسَتِي كَبِيْرَةٌ وَوَاسِعَةٌ',
+                    'مَدْرَسَتِي طَوِيْلٌ وَوَاسِعٌ',
+                    'مَدْرَسَتِي صَغِيْرَةٌ وَضَيِّقَةٌ',
+                    'مَدْرَسَتِي فِي الْقَرْيَةِ'
                   ],
-                  correctIndex: 1,
-                  explanation: 'Dalam naskah disebutkan: فِي مَدْرَسَتِي سِتَّةُ فُصُوْلٍ (6 kelas) dan فِي فَصْلِي عَشَرَةُ مَكَاتِبَ وَعِشْرُوْنَ كُرْسِيًّا (20 kursi).'
+                  correctIndex: 0,
+                  explanation: 'مَدْرَسَتِي (sekolahku) berakhiran ta marbuthah (muannats), sehingga sifatnya juga memakai ـةٌ: كَبِيْرَةٌ وَوَاسِعَةٌ.'
                 },
                 {
                   id: 's7',
-                  kind: 'match',
-                  prompt: 'Pasangkan kata benda tunggal (mufrad) berikut dengan bentuk jamaknya!',
-                  pairs: [
-                    { id: 'jm1', left: 'فَصْلٌ (ruang kelas)', right: 'فُصُولٌ (kelas-kelas)' },
-                    { id: 'jm2', left: 'مَكْتَبٌ (meja)', right: 'مَكَاتِبُ (meja-meja)' },
-                    { id: 'jm3', left: 'كُرْسِيٌّ (kursi)', right: 'كَرَاسِيُّ (kursi-kursi)' },
-                    { id: 'jm4', left: 'بِنْتٌ (anak pr)', right: 'بَنَاتٌ (anak-anak pr)' }
+                  kind: 'choice',
+                  prompt: 'Susunlah makna berikut dalam bahasa Arab: “Di kelasku ada sepuluh kursi.”',
+                  options: [
+                    'فِي فَصْلِي عَشَرَةُ كُرْسِيًّا',
+                    'فِي فَصْلِي عَشَرَةُ مَكَاتِبَ',
+                    'فِي مَدْرَسَتِي سِتَّةُ فُصُوْلٍ',
+                    'فِي فَصْلِي عِشْرُوْنَ مَكَاتِبَ'
                   ],
-                  explanation: 'Mantap! Kamu sudah menguasai perubahan bentuk tunggal ke jamak di Pelajaran 1.'
+                  correctIndex: 0,
+                  explanation: 'فِي فَصْلِي = di kelasku, عَشَرَةُ = sepuluh, كُرْسِيًّا = kursi. (Sedangkan مَكَاتِبَ = meja-meja, فُصُوْلٍ = kelas-kelas).'
+                },
+                {
+                  id: 's8',
+                  kind: 'arrange',
+                  prompt: 'Urutan yang benar dari kata هَذِهِ – مَدْرَسَتِي – فِي – الْقَرْيَةِ adalah ...',
+                  correctTokens: ['هَذِهِ', 'مَدْرَسَتِي', 'فِي', 'الْقَرْيَةِ'],
+                  explanation: 'Susunan yang tepat adalah: هَذِهِ مَدْرَسَتِي فِي الْقَرْيَةِ (Ini sekolahku di desa).'
+                },
+                {
+                  id: 's9',
+                  kind: 'match',
+                  prompt: 'Pasangkan kosakata sekolah & bentuk jamaknya dengan tepat!',
+                  pairs: [
+                    { id: 'ba6-1', left: 'فَصْلٌ (ruang kelas)', right: 'فُصُوْلٌ (kelas-kelas)' },
+                    { id: 'ba6-2', left: 'مَكْتَبٌ (meja)', right: 'مَكَاتِبُ (meja-meja)' },
+                    { id: 'ba6-3', left: 'سَبُّوْرَةٌ', right: 'Papan tulis' },
+                    { id: 'ba6-4', left: 'خِزَانَةٌ', right: 'Lemari' }
+                  ],
+                  explanation: 'Mantap! Kosakata Pelajaran 1 dan bentuk jamaknya sudah kamu kuasai.'
                 }
               ]
             }
@@ -1998,11 +2030,19 @@ export const kelas6Data: ClassConfig = {
                         { arabic: 'تِسْعَةَ عَشَرَ قَلَمًا', latin: 'tis‘ata ‘asyara qalaman', text: '19 pena' },
                         { arabic: 'عِشْرُوْنَ قَلَمًا', latin: '‘isyrûna qalaman', text: '20 pena' }
                       ]
+                    },
+                    {
+                      label: 'Bandingkan: Angka 3–10 (Jamak -in) vs 11–19 (Tunggal -an)',
+                      lines: [
+                        { arabic: 'عَشَرَةُ كُتُبٍ', latin: '‘asyaratu kutubin', text: '10 buku — angka 3–10 berakhiran dhammah (-tu) + benda JAMAK kasrotain (-in)' },
+                        { arabic: 'اِثْنَا عَشَرَ كِتَابًا', latin: 'itsnâ ‘asyara kitâban', text: '12 buku — angka 11–19 + benda TUNGGAL fathatain (-an)' },
+                        { arabic: 'خَمْسَةَ عَشَرَ قَلَمًا', latin: 'khamsata ‘asyara qalaman', text: '15 pulpen — dua kata bilangan berfathah (-ta ‘asyara) + benda tunggal (-an), BUKAN أَقْلَامٍ / خَمْسَةُ' }
+                      ]
                     }
                   ],
-                  highlight: '11 = أَحَدَ عَشَرَ • 12 = اِثْنَا عَشَرَ • 13–19 = akhiran -ta ‘asyara + benda (-an)',
+                  highlight: '10 buku = عَشَرَةُ كُتُبٍ • 15 pulpen = خَمْسَةَ عَشَرَ قَلَمًا • Terbesar→terkecil Arab dimulai dari kanan',
                   visual: 'arabic6-adad',
-                  mascotTip: 'Perhatikan: 11 (أَحَدَ عَشَرَ) dan 12 (اِثْنَا عَشَرَ) TIDAK memakai ة, sedangkan 13–19 memakai ة pada angka satuannya!'
+                  mascotTip: 'Jangan ketukar di ujian: 10 memakai jamak (عَشَرَةُ كُتُبٍ), sedangkan 11–19 memakai tunggal fathatain (خَمْسَةَ عَشَرَ قَلَمًا / اِثْنَا عَشَرَ كِتَابًا)!'
                 },
                 {
                   id: 's2',
@@ -2096,50 +2136,81 @@ export const kelas6Data: ClassConfig = {
                 {
                   id: 's3',
                   kind: 'choice',
-                  prompt: 'Lengkapi kalimat berikut untuk bilangan 11 (mudzakkar): كُرْسِيًّا ..... (11)',
-                  options: ['أَحَدَ عَشَرَ', 'إِحْدَى عَشْرَةَ', 'عَشَرَةُ'],
-                  correctIndex: 0,
-                  explanation: 'Karena كُرْسِيًّا adalah kata benda mudzakkar, maka bilangan 11 yang tepat adalah أَحَدَ عَشَرَ.'
+                  prompt: 'مَا هَذِهِ؟ هَذِهِ سَاعَةٌ. Kata سَاعَةٌ berarti ...',
+                  options: ['Penggaris', 'Jam', 'Telepon seluler', 'Buku'],
+                  correctIndex: 1,
+                  explanation: 'سَاعَةٌ berarti jam (jam dinding/arloji). Penggaris = مِسْطَرَةٌ, telepon seluler = جَوَّالٌ, buku = كِتَابٌ.'
                 },
                 {
                   id: 's4',
                   kind: 'choice',
-                  prompt: 'Jam dinding memiliki 12 angka: لِلسَّاعَةِ ..... رَقْمًا (12)',
-                  options: ['اثْنَا عَشَرَ', 'اثْنَتَا عَشْرَةَ', 'ثَلَاثَةَ عَشَرَ'],
+                  prompt: 'Bentuk bahasa Arab yang benar untuk “15 pulpen” adalah ...',
+                  options: [
+                    'خَمْسَةَ عَشَرَ قَلَمًا',
+                    'خَمْسَةَ عَشَرَ أَقْلَامٍ',
+                    'خَمْسَةُ عَشَرَ قَلَمٌ',
+                    'عَشَرَةُ خَمْسَةً قَلَمًا'
+                  ],
                   correctIndex: 0,
-                  explanation: 'رَقْمًا berbentuk mudzakkar, maka bilangan 12-nya adalah اثْنَا عَشَرَ.'
+                  explanation: 'Bilangan 15 adalah خَمْسَةَ عَشَرَ (keduanya berharakat fathah) diikuti kata benda tunggal berfathatain: قَلَمًا.'
                 },
                 {
                   id: 's5',
+                  kind: 'choice',
+                  prompt: 'Bentuk bahasa Arab yang benar untuk “10 buku” adalah ...',
+                  options: [
+                    'اِثْنَا عَشَرَ كِتَابًا',
+                    'اِثْنَتَا عَشَرَ كِتَابًا',
+                    'اِثْنَا عَشَرَ كُتُبٍ',
+                    'عَشَرَةُ كُتُبٍ'
+                  ],
+                  correctIndex: 3,
+                  explanation: '10 = عَشَرَةُ dan untuk bilangan 3–10 bendanya berbentuk jamak kasrotain: كُتُبٍ. Jadi 10 buku = عَشَرَةُ كُتُبٍ (sedangkan اِثْنَا عَشَرَ كِتَابًا = 12 buku).'
+                },
+                {
+                  id: 's6',
+                  kind: 'choice',
+                  prompt: 'Lengkapi bilangan 11–12 (mudzakkar): لِلسَّاعَةِ ..... رَقْمًا (12 angka) & ..... كُرْسِيًّا (11 kursi)',
+                  options: [
+                    'اِثْنَا عَشَرَ dan أَحَدَ عَشَرَ',
+                    'اِثْنَتَا عَشْرَةَ dan إِحْدَى عَشْرَةَ',
+                    'عَشَرَةُ dan سِتَّةَ عَشَرَ',
+                    'ثَلَاثَةَ عَشَرَ dan خَمْسَةَ عَشَرَ'
+                  ],
+                  correctIndex: 0,
+                  explanation: 'Untuk benda mudzakkar (رَقْمًا / كُرْسِيًّا), 12 = اِثْنَا عَشَرَ dan 11 = أَحَدَ عَشَرَ (keduanya tanpa ة).'
+                },
+                {
+                  id: 's7',
+                  kind: 'arrange',
+                  prompt: 'Urutkan bilangan berikut dari yang TERBESAR hingga TERKECIL (mulai urutan ke-1 dari yang terbesar):',
+                  correctTokens: [
+                    'تِسْعَةَ عَشَرَ',
+                    'سَبْعَةَ عَشَرَ',
+                    'سِتَّةَ عَشَرَ',
+                    'خَمْسَةَ عَشَرَ',
+                    'ثَلَاثَةَ عَشَرَ'
+                  ],
+                  explanation: 'Urutan terbesar ke terkecil (ditulis dari kanan ke kiri): تِسْعَةَ عَشَرَ (19) ← سَبْعَةَ عَشَرَ (17) ← سِتَّةَ عَشَرَ (16) ← خَمْسَةَ عَشَرَ (15) ← ثَلَاثَةَ عَشَرَ (13).'
+                },
+                {
+                  id: 's8',
                   kind: 'arrange',
                   prompt: 'Susun kata berikut menjadi kalimat: “Di atas rak terdapat tiga belas piring.”',
                   correctTokens: ['عَلَى', 'الرَّفِّ', 'ثَلَاثَةَ عَشَرَ', 'صَحْنًا'],
                   explanation: 'Kalimat yang benar: عَلَى الرَّفِّ ثَلَاثَةَ عَشَرَ صَحْنًا.'
                 },
                 {
-                  id: 's6',
+                  id: 's9',
                   kind: 'match',
                   prompt: 'Pasangkan benda pada Pelajaran 2 dengan jumlah angka atau artinya!',
                   pairs: [
                     { id: 'ad1', left: 'سَاعَةٌ (Jam dinding)', right: 'اثْنَا عَشَرَ رَقْمًا (12 angka)' },
                     { id: 'ad2', left: 'مِسْطَرَةٌ (Penggaris)', right: 'أَرْقَامٌ كَثِيْرَةٌ (banyak angka)' },
                     { id: 'ad3', left: 'جَوَّالٌ (Handphone)', right: 'عَشَرَةُ أَرْقَامٍ (10 angka)' },
-                    { id: 'ad4', left: 'خَمْسَةَ عَشَرَ قَلَمًا', right: '15 pena' }
+                    { id: 'ad4', left: 'عَشَرَةُ كُتُبٍ', right: '10 buku' }
                   ],
                   explanation: 'Hebat! Kamu hafal benda-benda berangka dan bilangan mudzakkar Pelajaran 2.'
-                },
-                {
-                  id: 's7',
-                  kind: 'choice',
-                  prompt: 'Bagaimana bentuk kata benda (ma’dud) mudzakkar setelah bilangan 11 sampai 20?',
-                  options: [
-                    'Jamak berakhiran kasrah (-in)',
-                    'Tunggal (mufrad) berharakat fathatain (-an), contoh: قَلَمًا',
-                    'Tunggal berharakat dhammah (-un)',
-                    'Selalu memakai akhiran ta marbuthah (ة)'
-                  ],
-                  correctIndex: 1,
-                  explanation: 'Untuk bilangan 11–20 mudzakkar, kata bendanya (ma’dud) berbentuk mufrad dan berharakat fathatain (-an / manshub), seperti قَلَمًا.'
                 }
               ]
             }
@@ -2378,6 +2449,16 @@ export const kelas6Data: ClassConfig = {
                       ]
                     },
                     {
+                      label: 'Contoh Nama Orang & Kata Sifat (Sering Keluar di Ujian)',
+                      lines: [
+                        { arabic: 'حَسَنٌ لَيْسَ بِمَرِيْضٍ', latin: 'Hasanun laysa bimarîdhin', text: 'Hasan (nama laki-laki → هُوَ) memakai لَيْسَ • بِمَرِيْضٍ = sakit' },
+                        { arabic: 'هِنْدٌ لَيْسَتْ فِي الْفَصْلِ', latin: 'Hindun laysat fil-fashli', text: 'Hindun (nama perempuan → هِيَ) memakai لَيْسَتْ' },
+                        { arabic: 'أَنْتَ لَسْتَ بِكَسْلَانَ', latin: 'Anta lasta bikaslâna', text: 'أَنْتَ (Kamu lk) memakai لَسْتَ • كَسْلَانُ = malas' },
+                        { arabic: 'نَحْنُ لَسْنَا بِمُتَأَخِّرِيْنَ', latin: 'Nahnu lasnâ bimuta’akhkhirîna', text: 'نَحْنُ (Kami) memakai لَسْنَا • مُتَأَخِّرِيْنَ = terlambat' },
+                        { arabic: 'فَلَّاحٌ', latin: 'fallâhun', text: 'Petani (beda dengan مُدَرِّسٌ = guru dan خَادِمٌ = pelayan)' }
+                      ]
+                    },
+                    {
                       label: '2 Aturan Penting Khabar & Kepemilikan',
                       lines: [
                         {
@@ -2401,12 +2482,117 @@ export const kelas6Data: ClassConfig = {
                       ]
                     }
                   ],
-                  highlight: 'Khabar setelah لَيْسَ berharakat fathatain (-an) • Kepunyaan selalu pakai لَيْسَ لِيْ',
+                  highlight: 'Nama lk (حَسَنٌ) → لَيْسَ • Nama pr (هِنْدٌ) → لَيْسَتْ • Kepunyaan selalu لَيْسَ لِيْ قَلَمٌ',
                   visual: 'arabic6-laisa',
-                  mascotTip: 'Ingat baik-baik catatan khusus: “Saya tidak punya pena” adalah لَيْسَ لِيْ قَلَمٌ, BUKAN لَسْتُ لِيْ قَلَمٌ!'
+                  mascotTip: 'Ingat baik-baik: حَسَنٌ memakai لَيْسَ, هِنْدٌ memakai لَيْسَتْ, dan “Saya tidak punya pena” selalu لَيْسَ لِيْ قَلَمٌ!'
                 },
                 {
                   id: 's3',
+                  kind: 'choice',
+                  prompt: 'Kalimat “Ini foto keluargaku” dalam bahasa Arab yang tepat adalah ...',
+                  options: [
+                    'هَذَا صُوْرَةُ أُسْرَتِي',
+                    'هَذِهِ صُوْرَةُ أُسْرَتِي',
+                    'هَذِهِ أَبِي وَأُمِّي',
+                    'هَذَا أُسْرَةُ أَبِي'
+                  ],
+                  correctIndex: 1,
+                  explanation: 'Kata صُوْرَةٌ berakhiran ta marbuthah (muannats), jadi kata tunjuknya memakai هَذِهِ: هَذِهِ صُوْرَةُ أُسْرَتِي.'
+                },
+                {
+                  id: 's4',
+                  kind: 'choice',
+                  prompt: 'Kata صُوْرَةٌ berarti ...',
+                  options: ['Keluarga', 'Foto/gambar', 'Ibu', 'Nenek'],
+                  correctIndex: 1,
+                  explanation: 'صُوْرَةٌ = foto/gambar (keluarga = أُسْرَةٌ, ibu = أُمٌّ, nenek = جَدَّةٌ).'
+                },
+                {
+                  id: 's5',
+                  kind: 'choice',
+                  prompt: 'Kalimat yang benar untuk “Ayahku seorang guru dan bukan pelayan” adalah ...',
+                  options: [
+                    'أَبِي مُدَرِّسٌ وَلَيْسَ خَادِمًا',
+                    'أَبِي مُدَرِّسًا وَلَسْنَا خَادِمٌ',
+                    'أَبِي مُدَرِّسٌ وَلَيْسَتْ خَادِمًا',
+                    'أَبِي خَادِمٌ وَلَيْسَتْ مُدَرِّسًا'
+                  ],
+                  correctIndex: 0,
+                  explanation: 'أَبِي (ayahku) = mudzakkar/هُوَ sehingga memakai وَلَيْسَ, khabar pertama marfu’ (مُدَرِّسٌ), dan khabar setelah لَيْسَ manshub fathatain (خَادِمًا).'
+                },
+                {
+                  id: 's6',
+                  kind: 'choice',
+                  prompt: 'Bentuk لَيْسَ yang tepat untuk هِنْدٌ (Hindun) adalah ...',
+                  options: ['لَيْسَ', 'لَيْسَتْ', 'لَسْتُ', 'لَسْتَ'],
+                  correctIndex: 1,
+                  explanation: 'هِنْدٌ adalah nama perempuan (dhomir هِيَ), sehingga bentuk yang tepat adalah لَيْسَتْ.'
+                },
+                {
+                  id: 's7',
+                  kind: 'choice',
+                  prompt: 'حَسَنٌ ..... بِمَرِيْضٍ. Kata yang tepat untuk melengkapi kalimat adalah ...',
+                  options: ['لَيْسَ', 'لَيْسَتْ', 'لَسْنَا', 'لَسْتُمْ'],
+                  correctIndex: 0,
+                  explanation: 'حَسَنٌ adalah nama laki-laki (dhomir هُوَ), sehingga memakai لَيْسَ.'
+                },
+                {
+                  id: 's8',
+                  kind: 'choice',
+                  prompt: 'نَحْنُ ..... بِمُتَأَخِّرِيْنَ. Bentuk لَيْسَ yang tepat adalah ...',
+                  options: ['لَيْسَ', 'لَسْتَ', 'لَسْتُ', 'لَسْنَا'],
+                  correctIndex: 3,
+                  explanation: 'Dhomir نَحْنُ (kami/kita) selalu berpasangan dengan لَسْنَا.'
+                },
+                {
+                  id: 's9',
+                  kind: 'choice',
+                  prompt: 'أَنْتَ ..... بِكَسْلَانَ. Kata yang tepat adalah ...',
+                  options: ['لَيْسَ', 'لَسْتَ', 'لَسْتِ', 'لَسْتُمْ'],
+                  correctIndex: 1,
+                  explanation: 'Dhomir أَنْتَ (kamu laki-laki) berpasangan dengan لَسْتَ (fathah di akhir).'
+                },
+                {
+                  id: 's10',
+                  kind: 'choice',
+                  prompt: 'Kalimat “Saya seorang guru dan saya bukan murid” dalam bahasa Arab adalah ...',
+                  options: [
+                    'أَنَا تِلْمِيْذٌ وَلَسْتُ مُدَرِّسًا',
+                    'أَنَا تِلْمِيْذًا وَلَيْسَ مُدَرِّسٌ',
+                    'أَنَا مُدَرِّسٌ وَلَسْتُ تِلْمِيْذًا',
+                    'أَنَا تِلْمِيْذٌ وَلَسْتَ مُدَرِّسًا'
+                  ],
+                  correctIndex: 2,
+                  explanation: '“Saya seorang guru” = أَنَا مُدَرِّسٌ, “dan saya bukan murid” = وَلَسْتُ تِلْمِيْذًا (fathatain setelah لَسْتُ).'
+                },
+                {
+                  id: 's11',
+                  kind: 'choice',
+                  prompt: 'Arti kalimat نَحْنُ فِي الْمَدْرَسَةِ وَلَسْنَا فِي الْمَيْدَانِ adalah ...',
+                  options: [
+                    'Kami di sekolah dan kami bukan di lapangan.',
+                    'Kami di sekolah dan kami bukan di kelas.',
+                    'Kami di sekolah dan kami bukan di rumah.',
+                    'Kami di kelas dan kami bukan di rumah.'
+                  ],
+                  correctIndex: 0,
+                  explanation: 'الْمَدْرَسَةِ = sekolah dan الْمَيْدَانِ = lapangan, sedangkan وَلَسْنَا = dan kami bukan.'
+                },
+                {
+                  id: 's12',
+                  kind: 'choice',
+                  prompt: 'Pernyataan kepemilikan “Saya tidak memiliki pena”, bentuk yang sesuai kaidah adalah ...',
+                  options: [
+                    'لَيْسَ لِيْ قَلَمٌ',
+                    'لَسْتُ لِيْ قَلَمًا',
+                    'لَيْسَتْ لِيْ قَلَمٌ',
+                    'لَسْنَا لِيْ قَلَمًا'
+                  ],
+                  correctIndex: 0,
+                  explanation: 'Untuk menyatakan kepemilikan (لِيْ), bentuknya selalu tetap لَيْسَ (bukan لَسْتُ): لَيْسَ لِيْ قَلَمٌ.'
+                },
+                {
+                  id: 's13',
                   kind: 'match',
                   prompt: 'Pasangkan Dhomir (kata ganti) dengan bentuk لَيْسَ yang tepat!',
                   pairs: [
@@ -2415,47 +2601,138 @@ export const kelas6Data: ClassConfig = {
                     { id: 'ls3', left: 'أَنَا (Saya)', right: 'لَسْتُ' },
                     { id: 'ls4', left: 'نَحْنُ (Kita)', right: 'لَسْنَا' }
                   ],
-                  explanation: 'Luar biasa! Kamu sudah hafal tashrif لَيْسَ untuk seluruh dhomir.'
+                  explanation: 'Luar biasa! Kamu sudah hafal tashrif لَيْسَ.'
+                }
+              ]
+            },
+            {
+              id: 'k6-ba-l4',
+              title: 'Level 4: Latihan Paragraf & Pemantapan SAS (Bagian B & C)',
+              subtitle: 'Melengkapi paragraf أُسْرَتِيْ, harakat kalimat, menyusun kata & 6 rumus لَيْسَ',
+              xpReward: 70,
+              icon: 'crown',
+              steps: [
+                {
+                  id: 's1',
+                  kind: 'teach',
+                  badge: 'Persiapan Bagian B & C • Paragraf Rumpang & Uraian SAS',
+                  title: 'Menguasai Paragraf أُسْرَتِيْ, Harakat & 6 Rumus لَيْسَ',
+                  shortText:
+                    'Di ujian nanti ada soal melengkapi paragraf foto keluarga serta soal uraian memberi harakat, menerjemahkan, menyusun kata, dan melengkapi tabel 6 dhomir لَيْسَ. Pelajari ringkasan pastinya di bawah!',
+                  points: [
+                    {
+                      label: 'Kunci Paragraf Lengkap أُسْرَتِيْ (Bagian B)',
+                      lines: [
+                        { text: 'أَبِي مُدَرِّسٌ فِي الْمَدْرَسَةِ، وَلَيْسَ خَادِمًا → Ayahku seorang guru di sekolah, dan bukan pelayan' },
+                        { text: 'وَأُمِّي رَبَّةُ الْبَيْتِ وَلَيْسَتْ خَادِمَةً → Dan ibuku ibu rumah tangga dan bukan pembantu' },
+                        { text: 'وَأُخْتِي الصَّغِيْرَةُ لَيْسَتْ تِلْمِيْذَةً → Dan adik perempuanku bukan seorang murid perempuan (umurnya 3 tahun)' }
+                      ]
+                    },
+                    {
+                      label: 'Kunci Uraian Harakat, Susun Kata & Rumus 6 Dhomir (Bagian C)',
+                      lines: [
+                        { text: 'Harakat lengkap: أَنَا أَمَامَ الْفَصْلِ وَلَسْتُ فِي الْمَسْجِدِ (Saya di depan kelas dan bukan di masjid)' },
+                        { text: 'Terjemah: هَذِهِ صُوْرَةُ أُسْرَتِي، هَذَا أَبِي وَبِجَانِبِهِ أُمِّي = Ini foto keluargaku, ini ayahku dan di sampingnya ibuku' },
+                        { text: 'Susunan kata sempurna: أُخْتِي الصَّغِيْرَةُ لَيْسَتْ تِلْمِيْذَةً' },
+                        { text: '6 Rumus Laisa: هُوَ لَيْسَ • هِيَ لَيْسَتْ • أَنْتَ لَسْتَ • أَنْتِ لَسْتِ • أَنَا لَسْتُ • نَحْنُ لَسْنَا' }
+                      ]
+                    }
+                  ],
+                  highlight: 'مُدَرِّسٌ • خَادِمًا • رَبَّةُ الْبَيْتِ • خَادِمَةً • تِلْمِيْذَةً',
+                  visual: 'arabic6-laisa',
+                  mascotTip: 'Perhatikan tanda baca harakat akhir: خَادِمًا / خَادِمَةً / تِلْمِيْذَةً berakhiran fathatain (-an) karena jatuh setelah لَيْسَ / لَيْسَتْ!'
+                },
+                {
+                  id: 's2',
+                  kind: 'choice',
+                  prompt: 'Pilih kalimat yang tepat untuk “Dan Ayahku dan bukan pembantu.” dengan memakai dhomir هُوَ:',
+                  options: [
+                    'وَأَبِي فَلَّاحٌ وَلَيْسَ خَادِمَةً',
+                    'وَأُمِّي رَبَّةُ الْبَيْتِ وَلَيْسَ خَادِمًا',
+                    'وَأَبِي مُدَرِّسٌ وَلَيْسَ خَادِمًا',
+                    'وَأَبِي خَادِمَةٌ وَلَيْسَتْ رَبَّةَ الْبَيْتِ'
+                  ],
+                  correctIndex: 2,
+                  explanation: 'وَأَبِي menggunakan dhomir هُوَ → وَلَيْسَ, dan kata pelayan/pembantu untuk laki-laki setelah لَيْسَ adalah خَادِمًا: وَأَبِي مُدَرِّسٌ وَلَيْسَ خَادِمًا.'
+                },
+                {
+                  id: 's3',
+                  kind: 'choice',
+                  prompt: 'Lengkapi paragraf: أَبِي ......... فِي الْمَدْرَسَةِ، وَلَيْسَ ......... .',
+                  options: [
+                    'مُدَرِّسٌ — خَادِمًا',
+                    'رَبَّةُ الْبَيْتِ — خَادِمَةً',
+                    'خَادِمًا — مُدَرِّسٌ',
+                    'تِلْمِيْذَةً — خَادِمًا'
+                  ],
+                  correctIndex: 0,
+                  explanation: 'Bagian pertama diisi profesi ayah di sekolah (مُدَرِّسٌ), dan setelah وَلَيْسَ memakai bentuk manshub: خَادِمًا.'
                 },
                 {
                   id: 's4',
                   kind: 'choice',
-                  prompt: 'Pilih harakat akhir khabar yang tepat: أَبِي مُدَرِّسٌ فِي الْمَدْرَسَةِ وَلَيْسَ ..... (pelayan)',
-                  options: ['خَادِمًا', 'خَادِمٌ', 'خَادِمٍ'],
-                  correctIndex: 0,
-                  explanation: 'Khabar setelah لَيْسَ harus dalam keadaan Manshub (berharakat fathatain ً): خَادِمًا.'
+                  prompt: 'Lengkapi paragraf: وَأُمِّي ......... وَلَيْسَتْ ......... .',
+                  options: [
+                    'مُدَرِّسٌ — خَادِمًا',
+                    'رَبَّةُ الْبَيْتِ — خَادِمَةً',
+                    'تِلْمِيْذَةً — رَبَّةُ الْبَيْتِ',
+                    'خَادِمَةً — رَبَّةُ الْبَيْتِ'
+                  ],
+                  correctIndex: 1,
+                  explanation: 'Ibu adalah ibu rumah tangga (رَبَّةُ الْبَيْتِ) dan bukan seorang pembantu (وَلَيْسَتْ خَادِمَةً).'
                 },
                 {
                   id: 's5',
                   kind: 'choice',
-                  prompt: 'Manakah kalimat yang BENAR untuk arti “Saya tidak memiliki pena”?',
-                  options: [
-                    'لَيْسَ لِيْ قَلَمٌ',
-                    'لَسْتُ لِيْ قَلَمٌ',
-                    'لَسْنَا لِيْ قَلَمٌ'
-                  ],
-                  correctIndex: 0,
-                  explanation: 'Untuk menyatakan kepunyaan atau tempat, selalu menggunakan لَيْسَ: لَيْسَ لِيْ قَلَمٌ.'
+                  prompt: 'Lengkapi paragraf: وَأُخْتِي الصَّغِيْرَةُ لَيْسَتْ .........، هِيَ صَغِيْرَةٌ عُمْرُهَا ثَلَاثُ سَنَوَاتٍ.',
+                  options: ['خَادِمَةً', 'مُدَرِّسٌ', 'تِلْمِيْذَةً', 'رَبَّةُ الْبَيْتِ'],
+                  correctIndex: 2,
+                  explanation: 'Adik perempuanku yang masih berusia 3 tahun bukan seorang murid perempuan: لَيْسَتْ تِلْمِيْذَةً.'
                 },
                 {
                   id: 's6',
-                  kind: 'arrange',
-                  prompt: 'Susun kata berikut: “Saya seorang murid dan saya bukan seorang guru.”',
-                  correctTokens: ['أَنَا', 'تِلْمِيْذٌ', 'وَلَسْتُ', 'مُدَرِّسًا'],
-                  explanation: 'Kalimat yang tepat adalah: أَنَا تِلْمِيْذٌ وَلَسْتُ مُدَرِّسًا.'
+                  kind: 'choice',
+                  prompt: 'Penulisan harakat yang benar untuk kalimat “أنا أمام الفصل ولست في المسجد” adalah ...',
+                  options: [
+                    'أَنَا أَمَامَ الْفَصْلِ وَلَسْتُ فِي الْمَسْجِدِ',
+                    'أَنَا أَمَامُ الْفَصْلَ وَلَسْتَ فِي الْمَسْجِدَ',
+                    'أَنَا أَمَامِ الْفَصْلُ وَلَيْسَ فِي الْمَسْجِدُ',
+                    'أَنَا أَمَامَ الْفَصْلُ وَلَسْتِ فِي الْمَسْجِدِ'
+                  ],
+                  correctIndex: 0,
+                  explanation: 'Zharaf أَمَامَ berfathah + الْفَصْلِ berkasrah (mudhaf ilaih), untuk أَنَا memakai وَلَسْتُ, dan setelah فِي berkasrah: فِي الْمَسْجِدِ.'
                 },
                 {
                   id: 's7',
                   kind: 'choice',
-                  prompt: 'Manakah kalimat negasi yang BENAR untuk dhomir نَحْنُ (Kita)?',
+                  prompt: 'Terjemahan yang benar untuk kalimat هَذِهِ صُوْرَةُ أُسْرَتِي، هَذَا أَبِي وَبِجَانِبِهِ أُمِّي adalah ...',
                   options: [
-                    'نَحْنُ فِي الْمَدْرَسَةِ وَلَسْتُ فِي الْمَيْدَانِ',
-                    'نَحْنُ فِي الْمَدْرَسَةِ وَلَسْنَا فِي الْمَيْدَانِ',
-                    'نَحْنُ فِي الْمَدْرَسَةِ وَلَيْسَتْ فِي الْمَيْدَانِ',
-                    'نَحْنُ فِي الْمَدْرَسَةِ وَلَسْتَ فِي الْمَيْدَانِ'
+                    'Ini foto keluargaku, ini ayahku dan di sampingnya ibuku.',
+                    'Ini rumah keluargaku, ini ibuku dan di depannya ayahku.',
+                    'Ini foto sekolahku, ini guruku dan di sampingnya muridku.',
+                    'Ini keluargaku, ayahku seorang guru dan ibuku ibu rumah tangga.'
                   ],
-                  correctIndex: 1,
-                  explanation: 'Untuk dhomir نَحْنُ (Kita), bentuk لَيْسَ yang tepat adalah لَسْنَا, sehingga kalimatnya: نَحْنُ فِي الْمَدْرَسَةِ وَلَسْنَا فِي الْمَيْدَانِ.'
+                  correctIndex: 0,
+                  explanation: 'هَذِهِ صُوْرَةُ أُسْرَتِي = Ini foto keluargaku; هَذَا أَبِي وَبِجَانِبِهِ أُمِّي = ini ayahku dan di sampingnya ibuku.'
+                },
+                {
+                  id: 's8',
+                  kind: 'arrange',
+                  prompt: 'Susunlah kata-kata berikut menjadi kalimat sempurna: لَيْسَتْ - تِلْمِيْذَةً - الصَّغِيْرَةُ - أُخْتِي',
+                  correctTokens: ['أُخْتِي', 'الصَّغِيْرَةُ', 'لَيْسَتْ', 'تِلْمِيْذَةً'],
+                  explanation: 'Susunan yang tepat adalah: أُخْتِي الصَّغِيْرَةُ لَيْسَتْ تِلْمِيْذَةً (Adik perempuanku yang kecil bukan murid perempuan).'
+                },
+                {
+                  id: 's9',
+                  kind: 'match',
+                  prompt: 'Lengkapi kaidah/rumus لَيْسَ sesuai dengan keempat dhomir berikut!',
+                  pairs: [
+                    { id: 'c5-1', left: 'أَنْتَ (Kamu Lk)', right: 'لَسْتَ' },
+                    { id: 'c5-2', left: 'أَنْتِ (Kamu Pr)', right: 'لَسْتِ' },
+                    { id: 'c5-3', left: 'أَنَا (Saya)', right: 'لَسْتُ' },
+                    { id: 'c5-4', left: 'نَحْنُ (Kami/Kita)', right: 'لَسْنَا' }
+                  ],
+                  explanation: 'Sempurna! Kamu siap mengerjakan seluruh soal Pilihan Ganda, Isian, dan Uraian Bahasa Arab Kelas 6.'
                 }
               ]
             }
