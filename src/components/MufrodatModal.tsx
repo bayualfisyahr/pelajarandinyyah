@@ -28,7 +28,7 @@ function normalizeArabicKey(text: string): string {
 }
 
 function cleanWordArabic(raw: string): string {
-  return raw.replace(/[،؟!.؛:]/g, '').trim();
+  return raw.replace(/[،؟!.؛:«»"]/g, '').trim();
 }
 
 export const MufrodatModal: React.FC<MufrodatModalProps> = ({
@@ -69,6 +69,9 @@ export const MufrodatModal: React.FC<MufrodatModalProps> = ({
     };
 
     for (const subject of classConfig.subjects) {
+      if (!subject.id.startsWith('bahasa-arab') && subject.icon !== 'languages') {
+        continue;
+      }
       for (const unit of subject.units) {
         for (const lesson of unit.lessons) {
           for (const step of lesson.steps) {
@@ -159,7 +162,7 @@ export const MufrodatModal: React.FC<MufrodatModalProps> = ({
             </div>
             <div className="min-w-0">
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700">
-                Kamus Kosakata • {classConfig.name}
+                Kamus Kosakata Bahasa Arab • {classConfig.name}
               </span>
               <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 truncate">
                 Kamus Mufrodat ({entries.length} Kata)

@@ -2,7 +2,7 @@ import type { ClassConfig } from '../types/curriculum';
 
 export const kelas5Data: ClassConfig = {
   id: 'kelas5',
-  token: 'KELAS5',
+  token: 'bilalbinrabah',
   name: 'Kelas 5',
   badge: 'SAS 2026 • Kelas 5',
   description:
@@ -34,7 +34,52 @@ export const kelas5Data: ClassConfig = {
                   badge: 'Hadits ke-1 • Perawi: Umar bin al-Khaththab',
                   title: 'Niat Ikhlas Syarat Diterimanya Amalan',
                   shortText:
-                    'Pondasi setiap amal dalam Islam bermula dari niat yang ikhlas. Sebagaimana diriwayatkan oleh Umar bin al-Khaththab, setiap amalan bergantung pada niatnya dan setiap orang akan mendapatkan balasan/pahala sesuai dengan apa yang ia niatkan.',
+                    'Pondasi setiap amal dalam Islam bermula dari niat yang ikhlas. Sebagaimana diriwayatkan oleh Umar bin al-Khaththab, setiap amalan bergantung pada niatnya dan setiap orang akan mendapatkan balasan/pahala sesuai dengan apa yang ia niatkan. Ketuk "Dengarkan" atau ketuk kata Arab hadits di bawah:',
+                  perKataSentences: [
+                    {
+                      id: 'k5-h1',
+                      label: 'Hadits ke-1 • Niat Ikhlas',
+                      arabic:
+                        'عَنْ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ.',
+                      audioText:
+                        'عَنْ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللهُ عَنْهُ قَالَ سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَقُولُ إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللهِ وَرَسُولِهِ وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ',
+                      translation:
+                        'Dari Umar bin al-Khaththab radhiyallahu ‘anhu berkata, "Aku mendengar Rasulullah shallallahu ‘alaihi wa sallam bersabda, \'Setiap amalan itu pasti dilakukan dengan niat, dan setiap orang akan mendapat pahala sesuai dengan apa yang dia niatkan. Barang siapa yang berhijrah kepada Allah dan Rasul-Nya, hijrahnya akan sampai kepada Allah dan Rasul-Nya. Barang siapa yang berhijrah karena dunia yang ingin diraihnya, atau karena wanita yang ingin dinikahinya, hijrahnya akan sampai pada apa yang dia niatkan\'."',
+                      footnote: 'HR. al-Bukhari no: 1 dan Abu Daud no: 2201, dan lafadz hadits ini darinya.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'عُمَرَ بْنِ الْخَطَّابِ', tr: '‘Umara bnil-Khaththâbi', id: 'Umar bin al-Khaththab', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'سَمِعْتُ', tr: 'sami‘tu', id: 'aku mendengar', type: 'Fi’il Madhi' },
+                        { ar: 'رَسُولَ اللهِ', tr: 'Rasûlallâhi', id: 'Rasulullah (Utusan Allah)', type: 'Idhafah' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'يَقُولُ', punct: ':', tr: 'yaqûlu', id: 'bersabda', type: 'Fi’il Mudhari’' },
+                        { ar: 'إِنَّمَا', tr: 'innamâ', id: 'sesungguhnya hanyalah', type: 'Adat Hashr' },
+                        { ar: 'الأَعْمَالُ', tr: 'al-a‘mâlu', id: 'segala amalan (ucapan maupun perbuatan)', type: 'Kosakata Hadits' },
+                        { ar: 'بِالنِّيَّاتِ', punct: '،', tr: 'bin-niyyâti', id: 'bergantung pada niatnya (maksud hati)', type: 'Kosakata Hadits' },
+                        { ar: 'وَإِنَّمَا', tr: 'wa innamâ', id: 'dan sesungguhnya hanyalah', type: 'Adat Hashr' },
+                        { ar: 'لِكُلِّ', tr: 'likulli', id: 'bagi setiap', type: 'Jar wa Majrur' },
+                        { ar: 'امْرِئٍ', tr: 'imri’in', id: 'seseorang', type: 'Isim' },
+                        { ar: 'مَا', tr: 'mâ', id: 'apa yang', type: 'Isim Maushul' },
+                        { ar: 'نَوَى', punct: '،', tr: 'nawâ', id: 'dia niatkan', type: 'Fi’il Madhi' },
+                        { ar: 'فَمَنْ', tr: 'faman', id: 'maka barang siapa', type: 'Isim Syarth' },
+                        { ar: 'كَانَتْ', tr: 'kânat', id: 'adalah', type: 'Fi’il Naqish' },
+                        { ar: 'هِجْرَتُهُ', tr: 'hijratuhu', id: 'hijrahnya (pindah dari negeri syirik ke negeri Islam)', type: 'Kosakata Hadits' },
+                        { ar: 'إِلَى اللهِ وَرَسُولِهِ', tr: 'ilallâhi wa rasûlihi', id: 'kepada Allah dan Rasul-Nya', type: 'Frasa Hadits' },
+                        { ar: 'فَهِجْرَتُهُ', tr: 'fahijratuhu', id: 'maka hijrahnya (sampai)', type: 'Isim' },
+                        { ar: 'إِلَى اللهِ وَرَسُولِهِ', punct: '،', tr: 'ilallâhi wa rasûlihi', id: 'kepada Allah dan Rasul-Nya', type: 'Frasa Hadits' },
+                        { ar: 'وَمَنْ', tr: 'wa man', id: 'dan barang siapa', type: 'Isim Syarth' },
+                        { ar: 'كَانَتْ هِجْرَتُهُ', tr: 'kânat hijratuhu', id: 'hijrahnya adalah', type: 'Frasa Hadits' },
+                        { ar: 'لِدُنْيَا', tr: 'lidunyâ', id: 'karena dunia', type: 'Jar wa Majrur' },
+                        { ar: 'يُصِيبُهَا', tr: 'yushîbuhâ', id: 'yang ingin diraihnya', type: 'Fi’il Mudhari’' },
+                        { ar: 'أَوِ', tr: 'awi', id: 'atau', type: 'Harf ‘Athaf' },
+                        { ar: 'امْرَأَةٍ', tr: 'imra’atin', id: 'seorang wanita', type: 'Isim' },
+                        { ar: 'يَنْكِحُهَا', tr: 'yankihuhâ', id: 'yang ingin dinikahinya', type: 'Fi’il Mudhari’' },
+                        { ar: 'فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ', punct: '.', tr: 'fahijratuhu ilâ mâ hâjara ilayhi', id: 'maka hijrahnya hanya sampai pada apa yang dia niatkan', type: 'Frasa Hadits' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Al-A’mal (الأَعْمَالُ)',
@@ -99,7 +144,7 @@ export const kelas5Data: ClassConfig = {
                       text: 'Barang siapa yang berhijrah hanya karena dunia atau wanita yang ingin dinikahinya, maka ia hanya mendapatkan apa yang ia niatkan.'
                     }
                   ],
-                  highlight: 'Hijrah karena dunia/nikah → hanya dapat dunia yang diniatkan',
+                  highlight: 'Hijrah karena dunia → hanya dapat dunia yang diniatkan',
                   visual: 'niat-house',
                   mascotTip: 'Amal apa pun—termasuk belajar dan kerja bakti—harus diniatkan ikhlas karena Allah!'
                 },
@@ -143,7 +188,44 @@ export const kelas5Data: ClassConfig = {
                   badge: 'Hadits ke-2 • Perawi: Abdullah bin Umar',
                   title: 'Islam Dibangun di Atas Lima Rukun',
                   shortText:
-                    'Keimanan dan niat ditegakkan di atas lima rukun Islam yang diriwayatkan oleh Abdullah bin Umar. Lima rukun Islam diumpamakan seperti pondasi dan tiang penyangga sebuah rumah.',
+                    'Keimanan dan niat ditegakkan di atas lima rukun Islam yang diriwayatkan oleh Abdullah bin Umar. Lima rukun Islam diumpamakan seperti pondasi dan tiang penyangga sebuah rumah. Dengarkan lafaz hadits dan ketuk kata Arabnya untuk melihat arti:',
+                  perKataSentences: [
+                    {
+                      id: 'k5-h2',
+                      label: 'Hadits ke-2 • 5 Rukun Islam',
+                      arabic:
+                        'عَنْ عَبْدِ اللهِ بْنِ عُمَرَ رَضِيَ اللهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: بُنِيَ الإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَصَوْمِ رَمَضَانَ، وَحَجِّ الْبَيْتِ.',
+                      audioText:
+                        'عَنْ عَبْدِ اللهِ بْنِ عُمَرَ رَضِيَ اللهُ عَنْهُمَا قَالَ قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ بُنِيَ الإِسْلَامُ عَلَى خَمْسٍ شَهَادَةِ أَنْ لَا إِلَهَ إِلَّا اللهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللهِ وَإِقَامِ الصَّلَاةِ وَإِيتَاءِ الزَّكَاةِ وَصَوْمِ رَمَضَانَ وَحَجِّ الْبَيْتِ',
+                      translation:
+                        'Dari Abdullah bin Umar radhiyallahu ‘anhuma, "Rasulullah shallallahu ‘alaihi wa sallam bersabda, \'Islam dibangun di atas 5 rukun, yaitu persaksian bahwa tidak ada Ilah yang berhak diibadahi kecuali Allah dan Muhammad adalah hamba dan utusan-Nya, mendirikan shalat, menunaikan zakat, puasa di bulan Ramadhan, dan haji ke Baitullah (Mekah)\'."',
+                      footnote:
+                        'HR. al-Bukhari no. 8, Muslim no. 21, at-Tirmidzi no. 2609 dan lafadz hadits ini darinya.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'عَبْدِ اللهِ بْنِ عُمَرَ', tr: '‘Abdillâhi bni ‘Umara', id: 'Abdullah bin Umar', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُمَا', tr: 'radhiyallâhu ‘anhumâ', id: 'semoga Allah meridhai keduanya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'قَالَ رَسُولُ اللهِ', tr: 'qâla Rasûlullâhi', id: 'Rasulullah bersabda', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ':', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'بُنِيَ', tr: 'buniya', id: 'dibangun', type: 'Fi’il Majhul' },
+                        { ar: 'الإِسْلَامُ', tr: 'al-islâmu', id: 'Islam', type: 'Isim' },
+                        { ar: 'عَلَى', tr: '‘alâ', id: 'di atas', type: 'Harf Jar' },
+                        { ar: 'خَمْسٍ', punct: ':', tr: 'khamsin', id: 'lima (rukun)', type: 'Kosakata Hadits' },
+                        { ar: 'شَهَادَةِ', tr: 'syahâdati', id: 'persaksian (syahadat)', type: 'Mashdar' },
+                        { ar: 'أَنْ لَا إِلَهَ إِلَّا اللهُ', tr: 'an lâ ilâha illallâhu', id: 'bahwa tidak ada Ilah yang berhak diibadahi kecuali Allah', type: 'Kalimat Tauhid' },
+                        { ar: 'وَأَنَّ مُحَمَّدًا رَسُولُ اللهِ', punct: '،', tr: 'wa anna Muhammadan Rasûlullâhi', id: 'dan bahwa Muhammad adalah utusan Allah', type: 'Kalimat Syahadat' },
+                        { ar: 'وَإِقَامِ', tr: 'wa iqâmi', id: 'dan mendirikan (dengan tata cara yang benar)', type: 'Kosakata Hadits' },
+                        { ar: 'الصَّلَاةِ', punct: '،', tr: 'ash-shalâti', id: 'shalat', type: 'Isim' },
+                        { ar: 'وَإِيتَاءِ', tr: 'wa îtâ’i', id: 'dan menunaikan / memberikan', type: 'Kosakata Hadits' },
+                        { ar: 'الزَّكَاةِ', punct: '،', tr: 'az-zakâti', id: 'zakat (kepada yang berhak menerimanya)', type: 'Isim' },
+                        { ar: 'وَصَوْمِ', tr: 'wa shawmi', id: 'dan puasa di bulan', type: 'Mashdar' },
+                        { ar: 'رَمَضَانَ', punct: '،', tr: 'Ramadhâna', id: 'Ramadhan', type: 'Isim' },
+                        { ar: 'وَحَجِّ', tr: 'wa hajji', id: 'dan haji ke', type: 'Mashdar' },
+                        { ar: 'الْبَيْتِ', punct: '.', tr: 'al-bayti', id: 'Baitullah (Mekah)', type: 'Isim' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Urutan 5 Rukun Islam',
@@ -246,7 +328,43 @@ export const kelas5Data: ClassConfig = {
                   badge: 'Hadits ke-3 • Perawi: Abu Hurairah',
                   title: 'Adab-Adab Islam: Tetangga, Tamu & Lisan',
                   shortText:
-                    'Kesempurnaan iman kepada Allah dan hari akhir diwujudkan melalui adab-adab Islam dalam kehidupan bermasyarakat sebagaimana diriwayatkan oleh Abu Hurairah.',
+                    'Kesempurnaan iman kepada Allah dan hari akhir diwujudkan melalui adab-adab Islam dalam kehidupan bermasyarakat sebagaimana diriwayatkan oleh Abu Hurairah. Dengarkan lafaz haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k5-h3',
+                      label: 'Hadits ke-3 • Adab-Adab Islam',
+                      arabic:
+                        'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلَا يُؤْذِ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ»',
+                      audioText:
+                        'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ مَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلَا يُؤْذِ جَارَهُ وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+                      translation:
+                        'Dari Abu Hurairah radhiyallahu ‘anhu, sungguh Rasulullah shallallahu ‘alaihi wa sallam bersabda, "Barang siapa beriman kepada Allah dan hari akhir, janganlah dia mengganggu tetangganya. Barang siapa beriman kepada Allah dan hari akhir, hendaklah dia memuliakan tamunya. Barang siapa beriman kepada Allah dan hari akhir, hendaklah dia bertutur kata yang baik atau diam."',
+                      footnote: 'HR. al-Bukhari no. 6018 dan Muslim 1/78 no. 47.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'أَبِي هُرَيْرَةَ', tr: 'Abî Hurayrata', id: 'Abu Hurairah (Abdurrahman bin Shakhr ad-Dausi)', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'أَنَّ رَسُولَ اللهِ', tr: 'anna Rasûlallâhi', id: 'sungguh Rasulullah', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'قَالَ', punct: ': «', tr: 'qâla', id: 'bersabda', type: 'Fi’il Madhi' },
+                        { ar: 'مَنْ كَانَ', tr: 'man kâna', id: 'barang siapa yang', type: 'Frasa Hadits' },
+                        { ar: 'يُؤْمِنُ', tr: 'yu’minu', id: 'beriman', type: 'Fi’il Mudhari’' },
+                        { ar: 'بِاللهِ', tr: 'billâhi', id: 'kepada Allah', type: 'Jar wa Majrur' },
+                        { ar: 'وَالْيَوْمِ الآخِرِ', tr: 'wal-yawmil-âkhiri', id: 'dan hari akhir', type: 'Frasa Hadits' },
+                        { ar: 'فَلَا', tr: 'falâ', id: 'janganlah', type: 'Lam Nahiyah' },
+                        { ar: 'يُؤْذِ', tr: 'yu’dzi', id: 'dia mengganggu', type: 'Fi’il Mudhari’' },
+                        { ar: 'جَارَهُ', punct: '،', tr: 'jârahu', id: 'tetangganya', type: 'Isim' },
+                        { ar: 'وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ', tr: 'wa man kâna yu’minu billâhi wal-yawmil-âkhiri', id: 'dan barang siapa beriman kepada Allah dan hari akhir', type: 'Frasa Hadits' },
+                        { ar: 'فَلْيُكْرِمْ', tr: 'falyukrim', id: 'hendaklah dia memuliakan', type: 'Fi’il Amr' },
+                        { ar: 'ضَيْفَهُ', punct: '،', tr: 'dhayfahu', id: 'tamunya', type: 'Isim' },
+                        { ar: 'وَمَنْ كَانَ يُؤْمِنُ بِاللهِ وَالْيَوْمِ الآخِرِ', tr: 'wa man kâna yu’minu billâhi wal-yawmil-âkhiri', id: 'dan barang siapa beriman kepada Allah dan hari akhir', type: 'Frasa Hadits' },
+                        { ar: 'فَلْيَقُلْ', tr: 'falyaqul', id: 'hendaklah dia bertutur kata', type: 'Fi’il Amr' },
+                        { ar: 'خَيْرًا', tr: 'khayran', id: 'yang baik', type: 'Isim' },
+                        { ar: 'أَوْ', tr: 'aw', id: 'atau', type: 'Harf ‘Athaf' },
+                        { ar: 'لِيَصْمُتْ', punct: '»', tr: 'liyashmut', id: 'hendaklah dia diam', type: 'Fi’il Amr' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Hak Tetangga',
@@ -284,7 +402,41 @@ export const kelas5Data: ClassConfig = {
                   badge: 'Hadits ke-5 • Perawi: Abdullah bin ‘Amr bin al-‘Ash',
                   title: '2 Amalan Terbaik dalam Islam',
                   shortText:
-                    'Semangat menumbuhkan rasa cinta dan persaudaraan sesama muslim tampak dalam dua keutamaan Islam yang diriwayatkan oleh Abdullah bin ‘Amr bin al-‘Ash.',
+                    'Semangat menumbuhkan rasa cinta dan persaudaraan sesama muslim tampak dalam dua keutamaan Islam yang diriwayatkan oleh Abdullah bin ‘Amr bin al-‘Ash. Dengarkan lafaz hadits dan arti perkatanya:',
+                  perKataSentences: [
+                    {
+                      id: 'k5-h5',
+                      label: 'Hadits ke-5 • Amalan Paling Baik',
+                      arabic:
+                        'عَنْ عَبْدِ اللهِ بْنِ عَمْرٍو رَضِيَ اللهُ عَنْهُمَا، أَنَّ رَجُلًا سَأَلَ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: أَيُّ الإِسْلَامِ خَيْرٌ؟ قَالَ: «تُطْعِمُ الطَّعَامَ، وَتَقْرَأُ السَّلَامَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ»',
+                      audioText:
+                        'عَنْ عَبْدِ اللهِ بْنِ عَمْرٍو رَضِيَ اللهُ عَنْهُمَا أَنَّ رَجُلًا سَأَلَ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَيُّ الإِسْلَامِ خَيْرٌ قَالَ تُطْعِمُ الطَّعَامَ وَتَقْرَأُ السَّلَامَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ',
+                      translation:
+                        'Dari Abdullah bin ‘Amr bin al-‘Ash radhiyallahu ‘anhuma, seseorang bertanya kepada Rasulullah shallallahu ‘alaihi wa sallam, "Perbuatan apa yang tergolong paling baik dalam Islam?" Beliau bersabda, "Engkau memberi makan orang lain dan mengucapkan salam kepada orang yang engkau kenal maupun yang tidak engkau kenal."',
+                      footnote: 'HR. al-Bukhari 1/9 no. 12 dan Muslim 1/65 no. 63.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'عَبْدِ اللهِ بْنِ عَمْرٍو', tr: '‘Abdillâhi bni ‘Amrin', id: 'Abdullah bin ‘Amr bin al-‘Ash', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُمَا', punct: '،', tr: 'radhiyallâhu ‘anhumâ', id: 'semoga Allah meridhai keduanya', type: 'Doa Sahabat' },
+                        { ar: 'أَنَّ', tr: 'anna', id: 'bahwasanya', type: 'Harf Taukid' },
+                        { ar: 'رَجُلًا', tr: 'rajulan', id: 'seseorang', type: 'Isim' },
+                        { ar: 'سَأَلَ', tr: 'sa’ala', id: 'bertanya kepada', type: 'Fi’il Madhi' },
+                        { ar: 'رَسُولَ اللهِ', tr: 'Rasûlallâhi', id: 'Rasulullah', type: 'Idhafah' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ':', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'أَيُّ', tr: 'ayyu', id: 'amalan apa (dalam)', type: 'Kata Tanya' },
+                        { ar: 'الإِسْلَامِ', tr: 'al-islâmi', id: 'Islam', type: 'Isim' },
+                        { ar: 'خَيْرٌ', punct: '؟', tr: 'khayrun', id: 'yang tergolong paling utama / baik', type: 'Kosakata Hadits' },
+                        { ar: 'قَالَ', punct: ': «', tr: 'qâla', id: 'beliau bersabda', type: 'Fi’il Madhi' },
+                        { ar: 'تُطْعِمُ', tr: 'tuth‘imu', id: 'engkau memberi makan', type: 'Fi’il Mudhari’' },
+                        { ar: 'الطَّعَامَ', punct: '،', tr: 'ath-tha‘âma', id: 'makanan (kepada orang lain)', type: 'Isim' },
+                        { ar: 'وَتَقْرَأُ', tr: 'wa taqra’u', id: 'dan engkau mengucapkan', type: 'Fi’il Mudhari’' },
+                        { ar: 'السَّلَامَ', tr: 'as-salâma', id: 'salam (Assalaamu’alaikum)', type: 'Kosakata Hadits' },
+                        { ar: 'عَلَى', tr: '‘alâ', id: 'kepada', type: 'Harf Jar' },
+                        { ar: 'مَنْ عَرَفْتَ', tr: 'man ‘arafta', id: 'orang yang engkau kenal', type: 'Frasa Hadits' },
+                        { ar: 'وَمَنْ لَمْ تَعْرِفْ', punct: '»', tr: 'wa man lam ta‘rif', id: 'maupun yang tidak engkau kenal', type: 'Frasa Hadits' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: '1. Memberi Makan',
@@ -351,7 +503,39 @@ export const kelas5Data: ClassConfig = {
                   badge: 'Hadits ke-7 • Perawi: Abu Hurairah',
                   title: 'Larangan Meminta-Minta Tanpa Kebutuhan',
                   shortText:
-                    'Seorang muslim diajarkan menjaga kehormatan diri. Dalam hadits riwayat Abu Hurairah, orang yang meminta-minta harta orang lain hanya untuk memperbanyak harta (takatsuran) diumpamakan seperti meminta bara api dari neraka.',
+                    'Seorang muslim diajarkan menjaga kehormatan diri. Dalam hadits riwayat Abu Hurairah, orang yang meminta-minta harta orang lain hanya untuk memperbanyak harta (takatsuran) diumpamakan seperti meminta bara api dari neraka. Dengarkan lafaz haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k5-h7',
+                      label: 'Hadits ke-7 • Larangan Meminta-Minta',
+                      arabic:
+                        'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَنْ سَأَلَ النَّاسَ أَمْوَالَهُمْ تَكَثُّرًا، فَإِنَّمَا يَسْأَلُ جَمْرًا فَلْيَسْتَقِلَّ أَوْ لِيَسْتَكْثِرْ»',
+                      audioText:
+                        'عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ مَنْ سَأَلَ النَّاسَ أَمْوَالَهُمْ تَكَثُّرًا فَإِنَّمَا يَسْأَلُ جَمْرًا فَلْيَسْتَقِلَّ أَوْ لِيَسْتَكْثِرْ',
+                      translation:
+                        'Dari Abu Hurairah radhiyallahu ‘anhu, "Rasulullah shallallahu ‘alaihi wa sallam bersabda, \'Barang siapa yang meminta harta orang lain hanya untuk memperbanyak hartanya, sungguh dia hanyalah meminta bara api dari neraka. Oleh karena itu, silakan ia meminta sedikit atau banyak\'."',
+                      footnote: 'HR. Muslim 2/720 no. 105.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'أَبِي هُرَيْرَةَ', tr: 'Abî Hurayrata', id: 'Abu Hurairah', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'قَالَ رَسُولُ اللهِ', tr: 'qâla Rasûlullâhi', id: 'Rasulullah bersabda', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ': «', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'مَنْ', tr: 'man', id: 'barang siapa', type: 'Isim Syarth' },
+                        { ar: 'سَأَلَ', tr: 'sa’ala', id: 'meminta-minta harta kepada', type: 'Kosakata Hadits' },
+                        { ar: 'النَّاسَ', tr: 'an-nâsa', id: 'orang lain', type: 'Isim' },
+                        { ar: 'أَمْوَالَهُمْ', tr: 'amwâlahum', id: 'harta mereka', type: 'Isim' },
+                        { ar: 'تَكَثُّرًا', punct: '،', tr: 'takatsuran', id: 'untuk memperbanyak harta', type: 'Kosakata Hadits' },
+                        { ar: 'فَإِنَّمَا', tr: 'fa-innamâ', id: 'sungguh dia hanyalah', type: 'Adat Hashr' },
+                        { ar: 'يَسْأَلُ', tr: 'yas’alu', id: 'meminta', type: 'Fi’il Mudhari’' },
+                        { ar: 'جَمْرًا', tr: 'jamran', id: 'bara api dari neraka', type: 'Kosakata Hadits' },
+                        { ar: 'فَلْيَسْتَقِلَّ', tr: 'falyastaqilla', id: 'silakan ia meminta dalam jumlah sedikit', type: 'Kosakata Hadits' },
+                        { ar: 'أَوْ', tr: 'aw', id: 'atau', type: 'Harf ‘Athaf' },
+                        { ar: 'لِيَسْتَكْثِرْ', punct: '»', tr: 'liyastaktsir', id: 'meminta dalam jumlah banyak', type: 'Kosakata Hadits' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Hukum Takatsuran',

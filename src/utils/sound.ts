@@ -131,7 +131,7 @@ export function extractArabicSegments(text: string): string {
 }
 
 function stripArabicPunct(text: string): string {
-  return text.replace(/[،؟!.؛:"'«»\-–—()[\]]/g, '').replace(/\s+/g, ' ').trim();
+  return text.replace(/[،؟!.؛::"'«»\-–—()[\]]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function isArabicDiacriticCode(code: number): boolean {
@@ -307,16 +307,28 @@ export function stopArabicSpeech(): void {
   }
 }
 
-function playSegmentQueue(segments: string[], index: number, seqId: number): boolean {
-  if (seqId !== playbackSeqId || index >= segments.length) return false;
+function playSegmentQueue(
+  segments: string[],
+  index: number,
+  seqId: number,
+  onAllDone?: () => void
+): boolean {
+  if (seqId !== playbackSeqId || index >= segments.length) {
+    onAllDone?.();
+    return false;
+  }
   const seg = segments[index];
   const hasMore = index + 1 < segments.length;
 
   const advance = () => {
-    if (seqId !== playbackSeqId || !hasMore) return;
+    if (seqId !== playbackSeqId) return;
+    if (!hasMore) {
+      onAllDone?.();
+      return;
+    }
     sequenceTimer = setTimeout(() => {
       sequenceTimer = null;
-      playSegmentQueue(segments, index + 1, seqId);
+      playSegmentQueue(segments, index + 1, seqId, onAllDone);
     }, 180);
   };
 
@@ -331,25 +343,25 @@ function playSegmentQueue(segments: string[], index: number, seqId: number): boo
       const fullSrc = `${base.endsWith('/') ? base : `${base}/`}${relPath}`;
       arabicAudioPlayer.src = fullSrc;
       arabicAudioPlayer.playbackRate = 0.9;
-      arabicAudioPlayer.onended = hasMore ? advance : null;
+      arabicAudioPlayer.onended = advance;
       arabicAudioPlayer.onerror = () => {
         if (seqId !== playbackSeqId) return;
-        speakViaWebSpeech(seg, hasMore ? advance : undefined);
+        speakViaWebSpeech(seg, advance);
       };
       const playPromise = arabicAudioPlayer.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
           if (seqId !== playbackSeqId) return;
-          speakViaWebSpeech(seg, hasMore ? advance : undefined);
+          speakViaWebSpeech(seg, advance);
         });
       }
       return true;
     } catch {
-      return speakViaWebSpeech(seg, hasMore ? advance : undefined);
+      return speakViaWebSpeech(seg, advance);
     }
   }
 
-  return speakViaWebSpeech(seg, hasMore ? advance : undefined);
+  return speakViaWebSpeech(seg, advance);
 }
 
 /**
@@ -358,17 +370,17 @@ function playSegmentQueue(segments: string[], index: number, seqId: number): boo
  * 2. Jika teks berisi beberapa frasa Arab (dipisah `•`, `←`, `↔`, dll.), putar berurutan
  * 3. Fallback ke Web Speech API (preferensi suara perempuan ar-SA) jika belum ada di manifest MP3
  */
-export function speakArabic(text: string): boolean {
+export function speakArabic(text: string, onDone?: () => void): boolean {
   if (typeof window === 'undefined') return false;
   stopArabicSpeech();
 
   const directPath = findManifestAudio(text);
   if (directPath) {
-    return playSegmentQueue([text.trim()], 0, playbackSeqId);
+    return playSegmentQueue([text.trim()], 0, playbackSeqId, onDone);
   }
 
   const segments = extractArabicSegmentList(text);
   if (segments.length === 0) return false;
 
-  return playSegmentQueue(segments, 0, playbackSeqId);
+  return playSegmentQueue(segments, 0, playbackSeqId, onDone);
 }

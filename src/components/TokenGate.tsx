@@ -8,14 +8,10 @@ import {
   ShieldCheck,
   Loader2
 } from 'lucide-react';
-import {
-  CLASS_SUMMARIES,
-  findClassByToken,
-  loadClassById
-} from '../data/classes';
+import { findClassByToken, loadClassById } from '../data/classes';
 import type { ClassConfig } from '../types/curriculum';
 import { HeroPortalVector } from './vectors/VectorIllustrations';
-import { playCorrectSound, playTapSound, playWrongSound } from '../utils/sound';
+import { playCorrectSound, playWrongSound } from '../utils/sound';
 
 interface TokenGateProps {
   onEnterClass: (cls: ClassConfig, studentName: string) => void;
@@ -34,7 +30,7 @@ export const TokenGate: React.FC<TokenGateProps> = ({ onEnterClass }) => {
     const matched = findClassByToken(token);
     if (!matched) {
       playWrongSound();
-      setError('Kode kelas belum cocok. Coba ketik KELAS5 atau KELAS6.');
+      setError('Kode akses belum cocok. Periksa kembali kode dari grup kelasmu.');
       return;
     }
 
@@ -121,14 +117,17 @@ export const TokenGate: React.FC<TokenGateProps> = ({ onEnterClass }) => {
               <input
                 id="classToken"
                 type="text"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 disabled={isLoading}
                 value={token}
                 onChange={(e) => {
-                  setToken(e.target.value.toUpperCase());
+                  setToken(e.target.value);
                   if (error) setError('');
                 }}
-                placeholder="Ketik KELAS5 atau KELAS6"
-                className="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-slate-900 font-extrabold tracking-wider uppercase transition disabled:opacity-60"
+                placeholder="Masukkan kode akses dari guru"
+                className="w-full pl-11 pr-4 py-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none text-slate-900 font-bold tracking-wide transition disabled:opacity-60"
                 required
               />
             </div>
@@ -163,38 +162,7 @@ export const TokenGate: React.FC<TokenGateProps> = ({ onEnterClass }) => {
           </motion.button>
         </form>
 
-        {/* Quick Select Tokens */}
-        <div className="mt-6 pt-5 border-t border-slate-100">
-          <p className="text-xs font-bold text-slate-500 text-center mb-3">
-            Atau ketuk kartu kelas di bawah ini:
-          </p>
-          <div className="grid grid-cols-2 gap-3">
-            {CLASS_SUMMARIES.map((cls) => (
-              <motion.button
-                key={cls.id}
-                type="button"
-                disabled={isLoading}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => {
-                  playTapSound();
-                  setToken(cls.token);
-                  setError('');
-                }}
-                className={`p-3.5 rounded-2xl border-2 border-b-4 text-left transition cursor-pointer disabled:opacity-60 ${
-                  token === cls.token
-                    ? 'border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/20'
-                    : 'border-slate-200 bg-white hover:border-emerald-300'
-                }`}
-              >
-                <div className="text-xs font-extrabold text-emerald-700">{cls.token}</div>
-                <div className="text-base font-extrabold text-slate-800">{cls.name}</div>
-              </motion.button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5 flex items-center justify-center gap-1.5 text-xs text-slate-400 font-medium">
+        <div className="mt-6 flex items-center justify-center gap-1.5 text-xs text-slate-400 font-medium">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
           <span>Progres tersimpan otomatis di HP & Laptop</span>
         </div>

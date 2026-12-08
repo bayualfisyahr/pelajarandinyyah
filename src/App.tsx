@@ -1,16 +1,20 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  ArrowLeft,
   BarChart3,
   BookMarked,
-  BookOpen,
+  ChevronRight,
   Loader2,
   LogOut,
+  Menu,
+  Sparkles,
   Trophy,
   Volume2,
-  VolumeX
+  VolumeX,
+  X
 } from 'lucide-react';
-import { findClassByToken, loadClassById } from './data/classes';
+import { findClassById, loadClassById } from './data/classes';
 import type { ClassConfig, LessonNode, StudentProgress, Subject } from './types/curriculum';
 import {
   clearProgress,
@@ -47,17 +51,52 @@ export function App() {
   const [studentName, setStudentName] = useState(() => initialSession?.studentName ?? '');
   const [progress, setProgress] = useState<StudentProgress | null>(null);
   const [isLoadingClass, setIsLoadingClass] = useState(() =>
-    Boolean(initialSession && findClassByToken(initialSession.classId))
+    Boolean(initialSession && findClassById(initialSession.classId))
   );
 
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string>('');
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string | null>(null);
   const [activeLesson, setActiveLesson] = useState<LessonNode | null>(null);
   const [showParentModal, setShowParentModal] = useState(false);
   const [showMufrodatModal, setShowMufrodatModal] = useState(false);
+  const [showHeaderMenu, setShowHeaderMenu] = useState(false);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+  const headerMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!initialSession || !findClassByToken(initialSession.classId)) {
+    const handlePopState = (event: PopStateEvent) => {
+      const nextSubjectId = (event.state as { subjectId?: string } | null)?.subjectId ?? null;
+      setSelectedSubjectId(nextSubjectId);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (!showHeaderMenu) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (headerMenuRef.current && !headerMenuRef.current.contains(event.target as Node)) {
+        setShowHeaderMenu(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowHeaderMenu(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showHeaderMenu]);
+
+  useEffect(() => {
+    if (!initialSession || !findClassById(initialSession.classId)) {
       return;
     }
     let cancelled = false;
@@ -67,7 +106,7 @@ export function App() {
         if (cls) {
           setActiveClass(cls);
           setProgress(loadProgress(cls.id, initialSession.studentName));
-          setSelectedSubjectId(cls.subjects[0]?.id ?? '');
+          setSelectedSubjectId(null);
         }
         setIsLoadingClass(false);
       })
@@ -94,8 +133,27 @@ export function App() {
     setStudentName(name);
     setProgress(loadProgress(cls.id, name));
     saveSession({ classId: cls.id, studentName: name });
-    setSelectedSubjectId(cls.subjects[0]?.id ?? '');
+    setSelectedSubjectId(null);
     setActiveLesson(null);
+  };
+
+  const handleOpenSubject = (subjectId: string) => {
+    playTapSound();
+    setShowHeaderMenu(false);
+    setSelectedSubjectId(subjectId);
+    window.history.pushState({ subjectId }, '');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleBackHome = () => {
+    playTapSound();
+    setShowHeaderMenu(false);
+    if ((window.history.state as { subjectId?: string } | null)?.subjectId) {
+      window.history.back();
+    } else {
+      setSelectedSubjectId(null);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   const handleLogout = () => {
@@ -104,8 +162,10 @@ export function App() {
     setActiveClass(null);
     setStudentName('');
     setProgress(null);
+    setSelectedSubjectId(null);
     setActiveLesson(null);
     setShowMufrodatModal(false);
+    setShowHeaderMenu(false);
   };
 
   if (isLoadingClass) {
@@ -149,178 +209,303 @@ export function App() {
     );
   }
 
-  const activeSubject: Subject =
-    activeClass.subjects.find((s) => s.id === selectedSubjectId) ?? activeClass.subjects[0];
+  const activeSubject: Subject | null = selectedSubjectId
+    ? activeClass.subjects.find((s) => s.id === selectedSubjectId) ?? null
+    : null;
   const hasArabicSubject = activeClass.subjects.some(
     (s) => s.icon === 'languages' || s.id.includes('arab')
   );
+  const allClassLessons = activeClass.subjects.flatMap((subj) =>
+    subj.units.flatMap((u) => u.lessons)
+  );
+  const completedClassLessons = allClassLessons.filter(
+    (lesson) => progress.lessons[lesson.id]?.completed
+  ).length;
+
+  const renderSubjectBadge = (icon: Subject['icon'], className: string) => {
+    if (icon === 'scroll') return <SirahVectorBadge className={className} />;
+    if (icon === 'book') return <FiqihVectorBadge className={className} />;
+    if (icon === 'languages') return <ArabicVectorBadge className={className} />;
+    return <AkidahVectorBadge className={className} />;
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-emerald-50/20 to-amber-50/20 flex flex-col">
-      {/* Top Navbar */}
+      {/* Top Navbar: Logo on Left, XP + Hamburger Menu on Right */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500 border-b-2 border-emerald-700 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[11px] font-extrabold text-emerald-700 uppercase tracking-wider truncate">
-                {activeClass.badge}
-              </div>
-              <div className="text-sm font-extrabold text-slate-900 truncate">
-                Halo, {studentName}!
-              </div>
-            </div>
-          </div>
+        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              if (activeSubject) {
+                handleBackHome();
+              } else {
+                playTapSound();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+            className="flex items-center min-w-0 cursor-pointer focus:outline-none"
+            aria-label="SDIT Al Maahyrah — Beranda"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}logo-almaahyrah.png`}
+              alt="SDIT Al Maahyrah"
+              className="h-9 sm:h-10 w-auto max-w-[195px] sm:max-w-[235px] object-contain"
+            />
+          </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <motion.div
               key={progress.xp}
               initial={{ scale: 1.15 }}
               animate={{ scale: 1 }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm whitespace-nowrap shrink-0"
             >
-              <Trophy className="w-4 h-4 text-amber-600" />
+              <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
               <span>{progress.xp} XP</span>
             </motion.div>
 
-            <button
-              type="button"
-              onClick={toggleSound}
-              className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
-              title={soundOn ? 'Matikan Suara' : 'Nyalakan Suara'}
-              aria-label="Toggle Sound"
-            >
-              {soundOn ? (
-                <Volume2 className="w-4 h-4 text-emerald-600" />
-              ) : (
-                <VolumeX className="w-4 h-4 text-slate-400" />
-              )}
-            </button>
-
-            {hasArabicSubject && (
+            <div className="relative" ref={headerMenuRef}>
               <button
                 type="button"
                 onClick={() => {
                   playTapSound();
-                  setShowMufrodatModal(true);
+                  setShowHeaderMenu((open) => !open);
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-extrabold text-xs sm:text-sm transition cursor-pointer"
-                title="Buka Kamus Kosakata Bahasa Arab"
+                aria-expanded={showHeaderMenu}
+                aria-haspopup="menu"
+                aria-label="Menu utama"
+                className="p-2 sm:p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
               >
-                <BookMarked className="w-4 h-4" />
-                <span className="hidden sm:inline">Kamus Arab</span>
+                {showHeaderMenu ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </button>
-            )}
 
-            <button
-              type="button"
-              onClick={() => {
-                playTapSound();
-                setShowParentModal(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
-              title="Laporan Orang Tua"
-            >
-              <BarChart3 className="w-4 h-4" />
-              <span className="hidden sm:inline">Progres</span>
-            </button>
+              {showHeaderMenu && (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-2 w-60 rounded-2xl bg-white border-2 border-slate-200 shadow-xl py-1.5 z-40"
+                >
+                  <div className="px-3.5 py-2 border-b border-slate-100">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                      {activeClass.name}
+                    </div>
+                    <div className="text-sm font-extrabold text-slate-900 truncate">
+                      {studentName}
+                    </div>
+                  </div>
 
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 transition cursor-pointer"
-              title="Ganti Kelas / Keluar"
-              aria-label="Ganti Kelas"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+                  {hasArabicSubject && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        playTapSound();
+                        setShowHeaderMenu(false);
+                        setShowMufrodatModal(true);
+                      }}
+                      className="w-full px-3.5 py-2.5 text-left flex items-center gap-2.5 text-sm font-bold text-violet-800 hover:bg-violet-50 transition cursor-pointer"
+                    >
+                      <BookMarked className="w-4 h-4 shrink-0" />
+                      <span>Kamus Bahasa Arab</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      playTapSound();
+                      setShowHeaderMenu(false);
+                      setShowParentModal(true);
+                    }}
+                    className="w-full px-3.5 py-2.5 text-left flex items-center gap-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                  >
+                    <BarChart3 className="w-4 h-4 shrink-0" />
+                    <span>Laporan Progres</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      toggleSound();
+                    }}
+                    className="w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-2 text-sm font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      {soundOn ? (
+                        <Volume2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      ) : (
+                        <VolumeX className="w-4 h-4 text-slate-400 shrink-0" />
+                      )}
+                      <span>Suara Efek</span>
+                    </span>
+                    <span
+                      className={`text-xs font-extrabold px-2 py-0.5 rounded-lg ${
+                        soundOn
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {soundOn ? 'Aktif' : 'Mati'}
+                    </span>
+                  </button>
+
+                  <div className="my-1 border-t border-slate-100" />
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleLogout}
+                    className="w-full px-3.5 py-2.5 text-left flex items-center gap-2.5 text-sm font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4 shrink-0" />
+                    <span>Ganti Kelas / Keluar</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Subject Switcher Bar */}
-      <div className="max-w-3xl w-full mx-auto px-4 pt-5 pb-2">
-        <div
-          className={`grid gap-2.5 sm:gap-3 ${
-            activeClass.subjects.length === 3
-              ? 'grid-cols-2 sm:grid-cols-3'
-              : activeClass.subjects.length >= 4
-              ? 'grid-cols-2 md:grid-cols-4'
-              : 'grid-cols-2'
-          }`}
-        >
-          {activeClass.subjects.map((subj) => {
-            const isSelected = subj.id === activeSubject.id;
-            const totalLessons = subj.units.flatMap((u) => u.lessons).length;
-            const doneCount = subj.units
-              .flatMap((u) => u.lessons)
-              .filter((l) => progress.lessons[l.id]?.completed).length;
+      {!activeSubject ? (
+        /* Home Dashboard: Greeting Card + Subject Cards */
+        <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-5 sm:py-6 space-y-6">
+          <motion.section
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-600 to-teal-700 text-white p-5 sm:p-6 shadow-lg shadow-emerald-900/10 border-b-4 border-emerald-800"
+          >
+            <div className="relative z-10 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-extrabold tracking-wide uppercase">
+                  <Sparkles className="w-3.5 h-3.5" /> {activeClass.name}
+                </span>
+                <span className="text-xs font-bold bg-emerald-950/25 px-3 py-1 rounded-full">
+                  {completedClassLessons}/{allClassLessons.length} Level Selesai
+                </span>
+              </div>
 
-            const selectedStyle =
-              subj.color === 'amber'
-                ? 'bg-white border-amber-500 ring-2 ring-amber-500/15 shadow-sm'
-                : subj.color === 'sky'
-                ? 'bg-white border-sky-500 ring-2 ring-sky-500/15 shadow-sm'
-                : subj.color === 'violet'
-                ? 'bg-white border-violet-500 ring-2 ring-violet-500/15 shadow-sm'
-                : 'bg-white border-emerald-500 ring-2 ring-emerald-500/15 shadow-sm';
-
-            return (
-              <motion.button
-                key={subj.id}
-                type="button"
-                whileTap={{ scale: 0.97 }}
-                onClick={() => {
-                  playTapSound();
-                  setSelectedSubjectId(subj.id);
-                }}
-                className={`text-left p-3 sm:p-3.5 rounded-3xl border-2 border-b-4 flex items-center gap-2.5 sm:gap-3 transition cursor-pointer ${
-                  isSelected
-                    ? selectedStyle
-                    : 'bg-white/75 border-slate-200 hover:border-slate-300 opacity-85 hover:opacity-100'
-                }`}
-              >
-                {subj.icon === 'scroll' ? (
-                  <SirahVectorBadge className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
-                ) : subj.icon === 'book' ? (
-                  <FiqihVectorBadge className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
-                ) : subj.icon === 'languages' ? (
-                  <ArabicVectorBadge className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
-                ) : (
-                  <AkidahVectorBadge className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
-                )}
-                <div className="min-w-0">
-                  <div className="font-extrabold text-slate-900 text-xs sm:text-sm leading-tight truncate">
-                    {subj.title}
-                  </div>
-                  <div className="text-[11px] font-bold text-slate-500 mt-0.5">
-                    {doneCount}/{totalLessons} Level
-                  </div>
-                </div>
-              </motion.button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Duolingo Winding Path */}
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-4">
-        <Suspense
-          fallback={
-            <div className="py-12 flex items-center justify-center">
-              <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
+              <div>
+                <h1 className="text-lg sm:text-xl font-extrabold leading-snug">
+                  Assalamu&apos;alaikum {studentName} 👋
+                </h1>
+                <p className="text-sm sm:text-base text-emerald-50 font-semibold mt-1 leading-relaxed">
+                  Selamat belajar, jangan lupa meminta pertolongan kepada Allah 🤲✨
+                </p>
+              </div>
             </div>
-          }
-        >
-          <LearningPath
-            subject={activeSubject}
-            progress={progress}
-            onStartLesson={(lesson) => setActiveLesson(lesson)}
-          />
-        </Suspense>
-      </main>
+
+            <div className="w-36 h-36 rounded-full bg-white/10 absolute -right-10 -bottom-12 pointer-events-none" />
+          </motion.section>
+
+          <section className="space-y-3">
+            <div className="flex items-baseline justify-between gap-2 px-1">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+                Mata Pelajaran
+              </h2>
+              <span className="text-xs font-bold text-slate-500">
+                Pilih untuk buka materi
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {activeClass.subjects.map((subj) => {
+                const totalLessons = subj.units.flatMap((u) => u.lessons).length;
+                const doneCount = subj.units
+                  .flatMap((u) => u.lessons)
+                  .filter((l) => progress.lessons[l.id]?.completed).length;
+                const pct = totalLessons > 0 ? Math.round((doneCount / totalLessons) * 100) : 0;
+
+                const cardAccent =
+                  subj.color === 'amber'
+                    ? 'border-amber-200 hover:border-amber-400'
+                    : subj.color === 'sky'
+                    ? 'border-sky-200 hover:border-sky-400'
+                    : subj.color === 'violet'
+                    ? 'border-violet-200 hover:border-violet-400'
+                    : 'border-emerald-200 hover:border-emerald-400';
+
+                const barColor =
+                  subj.color === 'amber'
+                    ? 'bg-amber-500'
+                    : subj.color === 'sky'
+                    ? 'bg-sky-500'
+                    : subj.color === 'violet'
+                    ? 'bg-violet-500'
+                    : 'bg-emerald-500';
+
+                return (
+                  <motion.button
+                    key={subj.id}
+                    type="button"
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => handleOpenSubject(subj.id)}
+                    className={`w-full text-left p-4 rounded-3xl bg-white border-2 border-b-4 shadow-sm hover:shadow-md transition cursor-pointer flex items-center gap-3.5 ${cardAccent}`}
+                  >
+                    {renderSubjectBadge(subj.icon, 'w-14 h-14 shrink-0')}
+                    <div className="flex-1 min-w-0">
+                      <div className="font-extrabold text-slate-900 text-base leading-snug">
+                        {subj.title}
+                      </div>
+                      <div className="text-xs font-bold text-slate-500 mt-0.5">
+                        {subj.units.length} Unit • {doneCount}/{totalLessons} Level
+                      </div>
+                      <div className="mt-2.5 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${barColor}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" />
+                  </motion.button>
+                );
+              })}
+            </div>
+          </section>
+        </main>
+      ) : (
+        /* Subject Learning Path Page */
+        <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-4 sm:py-5 space-y-4">
+          <div className="flex items-center justify-between gap-3 bg-white border-2 border-slate-200/80 rounded-2xl px-3 py-2.5 shadow-xs">
+            <button
+              type="button"
+              onClick={handleBackHome}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Semua Mapel</span>
+            </button>
+
+            <div className="flex items-center gap-2 min-w-0">
+              {renderSubjectBadge(activeSubject.icon, 'w-7 h-7 shrink-0')}
+              <span className="font-extrabold text-slate-900 text-sm truncate">
+                {activeSubject.title}
+              </span>
+            </div>
+          </div>
+
+          <Suspense
+            fallback={
+              <div className="py-12 flex items-center justify-center">
+                <Loader2 className="w-8 h-8 text-emerald-600 animate-spin" />
+              </div>
+            }
+          >
+            <LearningPath
+              subject={activeSubject}
+              progress={progress}
+              onStartLesson={(lesson) => setActiveLesson(lesson)}
+            />
+          </Suspense>
+        </main>
+      )}
 
       {/* Parent Progress Modal */}
       {showParentModal && (

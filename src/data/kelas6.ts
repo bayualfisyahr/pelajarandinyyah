@@ -2,7 +2,7 @@ import type { ClassConfig } from '../types/curriculum';
 
 export const kelas6Data: ClassConfig = {
   id: 'kelas6',
-  token: 'KELAS6',
+  token: 'zaidbintsabit',
   name: 'Kelas 6',
   badge: 'SAS 2026 • Kelas 6',
   description:
@@ -34,7 +34,45 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 1 • Perawi: Sufyan bin Abdillah ats-Tsaqafi',
                   title: 'Iman kepada Allah & Istiqamah',
                   shortText:
-                    'Landasan utama kehidupan seorang muslim adalah menggabungkan keimanan kepada Allah dengan istiqamah di atas ketaatan, sebagaimana diajarkan Rasulullah kepada Sufyan bin Abdillah ats-Tsaqafi.',
+                    'Landasan utama kehidupan seorang muslim adalah menggabungkan keimanan kepada Allah dengan istiqamah di atas ketaatan, sebagaimana diajarkan Rasulullah kepada Sufyan bin Abdillah ats-Tsaqafi. Dengarkan lafaz hadits dan ketuk kata Arabnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h1',
+                      label: 'Hadits ke-1 • Iman dan Istiqamah',
+                      arabic:
+                        'عَنْ سُفْيَانَ بْنِ عَبْدِ اللهِ رَضِيَ اللهُ عَنْهُ قَالَ: قُلْتُ: يَا رَسُولَ اللهِ، قُلْ لِي فِي الإِسْلَامِ قَوْلًا لَا أَسْأَلُ أَحَدًا بَعْدَكَ. قَالَ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «قُلْ آمَنْتُ بِاللهِ ثُمَّ اسْتَقِمْ»',
+                      audioText:
+                        'عَنْ سُفْيَانَ بْنِ عَبْدِ اللهِ رَضِيَ اللهُ عَنْهُ قَالَ قُلْتُ يَا رَسُولَ اللهِ قُلْ لِي فِي الإِسْلَامِ قَوْلًا لَا أَسْأَلُ أَحَدًا بَعْدَكَ قَالَ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قُلْ آمَنْتُ بِاللهِ ثُمَّ اسْتَقِمْ',
+                      translation:
+                        'Dari Sufyan bin Abdillah radhiyallahu ‘anhu berkata, Aku berkata, "Wahai Rasulullah, katakanlah kepadaku tentang Islam, sebuah ucapan yang aku tidak akan bertanya kepada seorang pun setelahmu." Rasulullah shallallahu ‘alaihi wa sallam menjawab, "Katakanlah, \'Aku beriman kepada Allah kemudian istiqamahlah!\'"',
+                      footnote:
+                        'HR. Muslim pada kitab al-Iman, bab: "Mengumpulkan sifat-sifat Islam" nomor 38; Ibnu Hibban pada kitab ar-Raqaaiq, bab: "Wajibnya atas seseorang meminta kepada Allah kekokohan dan keistiqamahan" nomor 942 dan lafaz hadits seperti dalam riwayat Ibnu Hibban.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'سُفْيَانَ بْنِ عَبْدِ اللهِ', tr: 'Sufyâna bni ‘Abdillâhi', id: 'Sufyan bin Abdillah', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'قُلْتُ', punct: ':', tr: 'qultu', id: 'aku berkata', type: 'Fi’il Madhi' },
+                        { ar: 'يَا', tr: 'yâ', id: 'wahai', type: 'Harf Nida’' },
+                        { ar: 'رَسُولَ اللهِ', punct: '،', tr: 'Rasûlallâhi', id: 'Rasulullah', type: 'Munada' },
+                        { ar: 'قُلْ لِي', tr: 'qul lî', id: 'katakanlah kepadaku', type: 'Fi’il Amr' },
+                        { ar: 'فِي', tr: 'fî', id: 'tentang / dalam', type: 'Harf Jar' },
+                        { ar: 'الإِسْلَامِ', tr: 'al-islâmi', id: 'Islam', type: 'Isim Majrur' },
+                        { ar: 'قَوْلًا', tr: 'qawlan', id: 'sebuah ucapan', type: 'Isim' },
+                        { ar: 'لَا', tr: 'lâ', id: 'tidak', type: 'Harf Nafi' },
+                        { ar: 'أَسْأَلُ', tr: 'as’alu', id: 'aku bertanya (lagi)', type: 'Fi’il Mudhari’' },
+                        { ar: 'أَحَدًا', tr: 'ahadan', id: 'kepada seorang pun', type: 'Isim' },
+                        { ar: 'بَعْدَكَ', punct: '.', tr: 'ba‘daka', id: 'setelahmu', type: 'Zharaf Zaman' },
+                        { ar: 'قَالَ', tr: 'qâla', id: 'beliau menjawab', type: 'Fi’il Madhi' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ': «', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'قُلْ', tr: 'qul', id: 'katakanlah', type: 'Fi’il Amr' },
+                        { ar: 'آمَنْتُ', tr: 'âmantu', id: 'aku beriman', type: 'Fi’il Madhi' },
+                        { ar: 'بِاللهِ', tr: 'billâhi', id: 'kepada Allah', type: 'Jar wa Majrur' },
+                        { ar: 'ثُمَّ', tr: 'tsumma', id: 'kemudian', type: 'Harf ‘Athaf' },
+                        { ar: 'اسْتَقِمْ', punct: '»', tr: 'istaqim', id: 'istiqamahlah (tegak di atas ketaatan)', type: 'Fi’il Amr' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Belajar di Atas Ilmu',
@@ -63,7 +101,47 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 2 • Manisnya Iman (Halawah)',
                   title: '3 Perkara yang Mendatangkan Manisnya Iman',
                   shortText:
-                    'Keimanan yang jujur akan melahirkan manisnya iman (halawah), yaitu ketenangan hati, kelapangan jiwa, dan kecintaan mengerjakan ketaatan. Wujud cinta kepada Allah dan Rasul-Nya adalah ketaatan terhadap perintah dan menjauhi larangan.',
+                    'Keimanan yang jujur akan melahirkan manisnya iman (halawah), yaitu ketenangan hati, kelapangan jiwa, dan kecintaan mengerjakan ketaatan. Wujud cinta kepada Allah dan Rasul-Nya adalah ketaatan terhadap perintah dan menjauhi larangan. Dengarkan haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h2',
+                      label: 'Hadits ke-2 • Manisnya Iman',
+                      arabic:
+                        'عَنْ أَنَسٍ رَضِيَ اللهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ بِهِنَّ حَلَاوَةَ الإِيمَانِ، مَنْ كَانَ اللهُ وَرَسُولُهُ أَحَبَّ إِلَيْهِ مِمَّا سِوَاهُمَا، وَأَنْ يُحِبَّ الْمَرْءَ لَا يُحِبُّهُ إِلَّا لِلَّهِ، وَأَنْ يَكْرَهَ أَنْ يَعُودَ فِي الْكُفْرِ بَعْدَ أَنْ أَنْقَذَهُ اللهُ مِنْهُ كَمَا يَكْرَهُ أَنْ يُقْذَفَ فِي النَّارِ»',
+                      audioText:
+                        'عَنْ أَنَسٍ رَضِيَ اللهُ عَنْهُ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ بِهِنَّ حَلَاوَةَ الإِيمَانِ مَنْ كَانَ اللهُ وَرَسُولُهُ أَحَبَّ إِلَيْهِ مِمَّا سِوَاهُمَا وَأَنْ يُحِبَّ الْمَرْءَ لَا يُحِبُّهُ إِلَّا لِلَّهِ وَأَنْ يَكْرَهَ أَنْ يَعُودَ فِي الْكُفْرِ بَعْدَ أَنْ أَنْقَذَهُ اللهُ مِنْهُ كَمَا يَكْرَهُ أَنْ يُقْذَفَ فِي النَّارِ',
+                      translation:
+                        'Dari Anas radhiyallahu ‘anhu dari Nabi shallallahu ‘alaihi wa sallam bersabda, "Tiga perkara yang barang siapa ada pada diri seseorang, niscaya dia akan merasakan manisnya iman. (Tiga perkara tersebut adalah) barang siapa yang Allah dan Rasul-Nya lebih ia cintai dari selain keduanya; jika ia mencintai seseorang, tidaklah dia mencintainya kecuali karena Allah; ia benci untuk kembali kepada kekafiran setelah Allah menyelamatkannya darinya sebagaimana ia benci untuk dilempar ke dalam api."',
+                      footnote:
+                        'Dikeluarkan oleh al-Bukhari dalam kitab al-Iman, bab: "Manisnya iman", nomor 16; dan Muslim dalam kitab al-Iman, bab: "Penjelasan sifat-sifat yang barang siapa seseorang berperangai dengannya, ia akan merasakan manisnya iman", nomor 43. Lafadz hadits dari riwayat Muslim.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'أَنَسٍ', tr: 'Anasin', id: 'Anas bin Malik', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'عَنِ النَّبِيِّ', tr: '‘anin-Nabiyyi', id: 'dari Nabi', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'قَالَ', punct: ': «', tr: 'qâla', id: 'bersabda', type: 'Fi’il Madhi' },
+                        { ar: 'ثَلَاثٌ', tr: 'tsalâtsun', id: 'tiga perkara', type: 'Isim ‘Adad' },
+                        { ar: 'مَنْ كُنَّ فِيهِ', tr: 'man kunna fîhi', id: 'barang siapa terdapat pada dirinya', type: 'Frasa Hadits' },
+                        { ar: 'وَجَدَ', tr: 'wajada', id: 'niscaya ia merasakan', type: 'Fi’il Madhi' },
+                        { ar: 'بِهِنَّ', tr: 'bihinna', id: 'dengan ketiganya', type: 'Jar wa Majrur' },
+                        { ar: 'حَلَاوَةَ الإِيمَانِ', punct: '،', tr: 'halâwatal-îmâni', id: 'manisnya iman', type: 'Kosakata Hadits' },
+                        { ar: 'مَنْ كَانَ', tr: 'man kâna', id: 'yaitu barang siapa yang', type: 'Frasa Hadits' },
+                        { ar: 'اللهُ وَرَسُولُهُ', tr: 'Allâhu wa Rasûluhu', id: 'Allah dan Rasul-Nya', type: 'Lafzhul Jalalah' },
+                        { ar: 'أَحَبَّ إِلَيْهِ', tr: 'ahabba ilayhi', id: 'lebih dicintai baginya', type: 'Isim Tafdhil' },
+                        { ar: 'مِمَّا سِوَاهُمَا', punct: '،', tr: 'mimmâ siwâhumâ', id: 'daripada selain keduanya', type: 'Frasa Hadits' },
+                        { ar: 'وَأَنْ يُحِبَّ', tr: 'wa an yuhibba', id: 'dan mencintai', type: 'Fi’il Mudhari’' },
+                        { ar: 'الْمَرْءَ', tr: 'al-mar’a', id: 'seseorang', type: 'Isim' },
+                        { ar: 'لَا يُحِبُّهُ إِلَّا لِلَّهِ', punct: '،', tr: 'lâ yuhibbuhu illâ lillâhi', id: 'tidak mencintainya kecuali karena Allah', type: 'Frasa Hadits' },
+                        { ar: 'وَأَنْ يَكْرَهَ', tr: 'wa an yakraha', id: 'dan membenci', type: 'Fi’il Mudhari’' },
+                        { ar: 'أَنْ يَعُودَ فِي الْكُفْرِ', tr: 'an ya‘ûda fil-kufri', id: 'untuk kembali ke dalam kekafiran', type: 'Frasa Hadits' },
+                        { ar: 'بَعْدَ أَنْ أَنْقَذَهُ اللهُ مِنْهُ', tr: 'ba‘da an anqadzahullâhu minhu', id: 'setelah Allah menyelamatkannya darinya', type: 'Frasa Hadits' },
+                        { ar: 'كَمَا يَكْرَهُ', tr: 'kamâ yakrahu', id: 'sebagaimana ia benci', type: 'Frasa Hadits' },
+                        { ar: 'أَنْ يُقْذَفَ', tr: 'an yuqdzafa', id: 'untuk dilempar', type: 'Fi’il Mudhari’' },
+                        { ar: 'فِي النَّارِ', punct: '»', tr: 'fin-nâri', id: 'ke dalam api neraka', type: 'Jar wa Majrur' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: '1. Cinta Allah & Rasul di Atas Segalanya',
@@ -165,7 +243,38 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 3 • Perawi: Jabir bin Abdillah',
                   title: 'Kedudukan Shalat sebagai Tiang Agama',
                   shortText:
-                    'Kualitas iman diwujudkan secara nyata melalui ibadah paling agung, yaitu shalat. Dalam hadits riwayat Jabir bin Abdillah, pembeda antara seseorang dengan kesyirikan dan kekufuran adalah meninggalkan shalat.',
+                    'Kualitas iman diwujudkan secara nyata melalui ibadah paling agung, yaitu shalat. Dalam hadits riwayat Jabir bin Abdillah, pembeda antara seseorang dengan kesyirikan dan kekufuran adalah meninggalkan shalat. Dengarkan haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h3',
+                      label: 'Hadits ke-3 • Hukum Meninggalkan Shalat',
+                      arabic:
+                        'عَنْ جَابِرِ بْنِ عَبْدِ اللهِ رَضِيَ اللهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَقُولُ: «إِنَّ بَيْنَ الرَّجُلِ وَبَيْنَ الشِّرْكِ وَالْكُفْرِ تَرْكَ الصَّلَاةِ»',
+                      audioText:
+                        'عَنْ جَابِرِ بْنِ عَبْدِ اللهِ رَضِيَ اللهُ عَنْهُمَا قَالَ سَمِعْتُ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ يَقُولُ إِنَّ بَيْنَ الرَّجُلِ وَبَيْنَ الشِّرْكِ وَالْكُفْرِ تَرْكَ الصَّلَاةِ',
+                      translation:
+                        'Dari Jabir bin Abdillah radhiyallahu ‘anhuma berkata, "Aku mendengar Rasulullah shallallahu ‘alaihi wa sallam bersabda, \'Sesungguhnya (pembeda) antara seseorang dengan kesyirikan dan kekufuran adalah meninggalkan shalat\'."',
+                      footnote:
+                        'Dikeluarkan oleh Muslim dalam kitab al-Iman, Bab: Penyematan nama kafir secara mutlak bagi orang yang meninggalkan shalat, no: 82.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'جَابِرِ بْنِ عَبْدِ اللهِ', tr: 'Jâbiri bni ‘Abdillâhi', id: 'Jabir bin Abdillah', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُمَا', tr: 'radhiyallâhu ‘anhumâ', id: 'semoga Allah meridhai keduanya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'سَمِعْتُ', tr: 'sami‘tu', id: 'aku mendengar', type: 'Fi’il Madhi' },
+                        { ar: 'رَسُولَ اللهِ', tr: 'Rasûlallâhi', id: 'Rasulullah', type: 'Idhafah' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'يَقُولُ', punct: ': «', tr: 'yaqûlu', id: 'bersabda', type: 'Fi’il Mudhari’' },
+                        { ar: 'إِنَّ', tr: 'inna', id: 'sesungguhnya', type: 'Harf Taukid' },
+                        { ar: 'بَيْنَ', tr: 'bayna', id: 'di antara (pembatas/pembeda)', type: 'Zharaf Makan' },
+                        { ar: 'الرَّجُلِ', tr: 'ar-rajuli', id: 'seseorang', type: 'Isim' },
+                        { ar: 'وَبَيْنَ', tr: 'wa bayna', id: 'dan antara', type: 'Zharaf' },
+                        { ar: 'الشِّرْكِ', tr: 'asy-syirki', id: 'kesyirikan', type: 'Isim' },
+                        { ar: 'وَالْكُفْرِ', tr: 'wal-kufri', id: 'dan kekufuran', type: 'Isim' },
+                        { ar: 'تَرْكَ الصَّلَاةِ', punct: '»', tr: 'tarkash-shalâti', id: 'meninggalkan shalat', type: 'Kosakata Hadits' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Tiang Agama & Pembeda',
@@ -190,7 +299,38 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 4 • Perawi: Abu Musa al-Asy’ari',
                   title: 'Keutamaan Dzikrullah: Hidupnya Hati',
                   shortText:
-                    'Dalam hadits riwayat Abu Musa al-Asy’ari, permisalan orang yang mengingat Rabbnya dengan yang tidak mengingat Rabbnya adalah seperti orang yang hidup dengan orang yang mati.',
+                    'Dalam hadits riwayat Abu Musa al-Asy’ari, permisalan orang yang mengingat Rabbnya dengan yang tidak mengingat Rabbnya adalah seperti orang yang hidup dengan orang yang mati. Dengarkan haditsnya dan ketuk setiap kata:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h4',
+                      label: 'Hadits ke-4 • Keutamaan Dzikrullah',
+                      arabic:
+                        'عَنْ أَبِي مُوسَى الأَشْعَرِيِّ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ، وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ»',
+                      audioText:
+                        'عَنْ أَبِي مُوسَى الأَشْعَرِيِّ رَضِيَ اللهُ عَنْهُ قَالَ قَالَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ',
+                      translation:
+                        'Dari Abu Musa al-Asy’ari radhiyallahu ‘anhu berkata, "Nabi shallallahu ‘alaihi wa sallam bersabda, \'Permisalan seseorang yang mengingat Rabbnya dengan yang tidak mengingat Rabbnya seperti orang yang hidup dengan yang mati\'."',
+                      footnote:
+                        'Dikeluarkan oleh Bukhari dalam kitab ad-Da’awat, Bab: Keutamaan Zikrullah, no: 6407.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'أَبِي مُوسَى الأَشْعَرِيِّ', tr: 'Abî Mûsâ al-Asy‘ariyyi', id: 'Abu Musa al-Asy’ari', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'قَالَ النَّبِيُّ', tr: 'qâlan-Nabiyyu', id: 'Nabi bersabda', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ': «', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'مَثَلُ', tr: 'matsalu', id: 'permisalan / perumpamaan', type: 'Isim' },
+                        { ar: 'الَّذِي', tr: 'alladzî', id: 'orang yang', type: 'Isim Maushul' },
+                        { ar: 'يَذْكُرُ', tr: 'yadzkuru', id: 'mengingat (berdzikir kepada)', type: 'Fi’il Mudhari’' },
+                        { ar: 'رَبَّهُ', punct: '،', tr: 'rabbahu', id: 'Rabbnya (Allah)', type: 'Isim' },
+                        { ar: 'وَالَّذِي', tr: 'walladzî', id: 'dan orang yang', type: 'Isim Maushul' },
+                        { ar: 'لَا يَذْكُرُ رَبَّهُ', tr: 'lâ yadzkuru rabbahu', id: 'tidak mengingat Rabbnya', type: 'Frasa Hadits' },
+                        { ar: 'مَثَلُ', tr: 'matsalu', id: 'adalah seperti', type: 'Isim' },
+                        { ar: 'الْحَيِّ', tr: 'al-hayyi', id: 'orang yang hidup', type: 'Kosakata Hadits' },
+                        { ar: 'وَالْمَيِّتِ', punct: '»', tr: 'wal-mayyiti', id: 'dan orang yang mati', type: 'Kosakata Hadits' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Bentuk-Bentuk Zikir',
@@ -287,7 +427,38 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 5 • Perawi: Anas bin Malik',
                   title: 'Mencintai Rasulullah Melebihi Segalanya',
                   shortText:
-                    'Melalui riwayat Anas bin Malik, Rasulullah menegaskan bahwa tidak beriman seseorang hingga Rasulullah lebih ia cintai daripada orang tuanya, anaknya, diri sendiri, dan seluruh manusia.',
+                    'Melalui riwayat Anas bin Malik, Rasulullah menegaskan bahwa tidak beriman seseorang hingga Rasulullah lebih ia cintai daripada orang tuanya, anaknya, diri sendiri, dan seluruh manusia. Dengarkan lafaz haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h5',
+                      label: 'Hadits ke-5 • Mencintai Rasulullah',
+                      arabic:
+                        'عَنْ أَنَسٍ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ وَالنَّاسِ أَجْمَعِينَ»',
+                      audioText:
+                        'عَنْ أَنَسٍ رَضِيَ اللهُ عَنْهُ أَنَّ رَسُولَ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ قَالَ لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ وَالنَّاسِ أَجْمَعِينَ',
+                      translation:
+                        'Dari Anas radhiyallahu ‘anhu, Rasulullah shallallahu ‘alaihi wa sallam bersabda, "Tidak beriman salah seorang di antara kalian sampai aku lebih ia cintai daripada orang tuanya, anaknya, dan manusia seluruhnya."',
+                      footnote:
+                        'Dikeluarkan oleh Bukhari dalam kitab al-Iman, bab: Kecintaan terhadap Rasulullah صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ termasuk iman, nomor 15 dan Muslim dalam kitab al-Iman, bab: Wajibnya mencintai Rasulullah صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ di atas kecintaannya terhadap keluarga, anak, orang tua, dan manusia seluruhnya, nomor 44.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'أَنَسٍ', tr: 'Anasin', id: 'Anas bin Malik', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'أَنَّ رَسُولَ اللهِ', tr: 'anna Rasûlallâhi', id: 'sesungguhnya Rasulullah', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'قَالَ', punct: ': «', tr: 'qâla', id: 'bersabda', type: 'Fi’il Madhi' },
+                        { ar: 'لَا يُؤْمِنُ', tr: 'lâ yu’minu', id: 'tidak beriman (sempurna)', type: 'Fi’il Mudhari’' },
+                        { ar: 'أَحَدُكُمْ', tr: 'ahadukum', id: 'salah seorang di antara kalian', type: 'Isim' },
+                        { ar: 'حَتَّى', tr: 'hattâ', id: 'hingga / sampai', type: 'Harf Ghayah' },
+                        { ar: 'أَكُونَ', tr: 'akûna', id: 'aku (Rasulullah) menjadi', type: 'Fi’il Mudhari’' },
+                        { ar: 'أَحَبَّ إِلَيْهِ', tr: 'ahabba ilayhi', id: 'lebih ia cintai', type: 'Isim Tafdhil' },
+                        { ar: 'مِنْ وَالِدِهِ', tr: 'min wâlidihi', id: 'daripada orang tuanya', type: 'Jar wa Majrur' },
+                        { ar: 'وَوَلَدِهِ', tr: 'wa waladihi', id: 'dan anaknya', type: 'Isim Ma’thuf' },
+                        { ar: 'وَالنَّاسِ', tr: 'wan-nâsi', id: 'dan manusia', type: 'Isim Ma’thuf' },
+                        { ar: 'أَجْمَعِينَ', punct: '»', tr: 'ajma‘îna', id: 'seluruhnya', type: 'Taukid' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Kewajiban Cinta Nabi',
@@ -312,7 +483,37 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 6 • Mencintai Kebaikan untuk Saudara',
                   title: 'Cinta Saudara Muslim & Sikap atas Kemaksiatan',
                   shortText:
-                    'Tidak beriman seseorang hingga ia mencintai kebaikan (dan membenci keburukan) untuk saudaranya sebagaimana ia mencintai untuk dirinya sendiri.',
+                    'Tidak beriman seseorang hingga ia mencintai kebaikan (dan membenci keburukan) untuk saudaranya sebagaimana ia mencintai untuk dirinya sendiri. Dengarkan haditsnya dan ketuk setiap kata:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h6',
+                      label: 'Hadits ke-6 • Cinta Saudara Muslim',
+                      arabic:
+                        'عَنْ أَنَسٍ رَضِيَ اللهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»',
+                      audioText:
+                        'عَنْ أَنَسٍ رَضِيَ اللهُ عَنْهُ قَالَ قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',
+                      translation:
+                        'Dari Anas radhiyallahu ‘anhu berkata, Rasulullah shallallahu ‘alaihi wa sallam bersabda, "Tidak beriman salah seorang dari kalian sampai dia mencintai (kebaikan) untuk saudaranya apa yang ia cintai untuk dirinya."',
+                      footnote:
+                        'Dikeluarkan oleh Bukhari dalam kitab al-Iman, bab: Termasuk keimanan, seseorang mencintai untuk saudaranya apa yang ia cintai untuk dirinya, nomor 13, dan Muslim dalam kitab al-Iman, bab: Dalil yang menunjukkan bahwa di antara sifat keimanan yaitu seorang muslim mencintai kebaikan untuk saudaranya sebagaimana dia mencintai untuk dirinya nomor 45.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'أَنَسٍ', tr: 'Anasin', id: 'Anas bin Malik', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُ', tr: 'radhiyallâhu ‘anhu', id: 'semoga Allah meridhainya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'berkata', type: 'Fi’il Madhi' },
+                        { ar: 'قَالَ رَسُولُ اللهِ', tr: 'qâla Rasûlullâhi', id: 'Rasulullah bersabda', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ': «', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'لَا يُؤْمِنُ', tr: 'lâ yu’minu', id: 'tidak beriman (sempurna)', type: 'Fi’il Mudhari’' },
+                        { ar: 'أَحَدُكُمْ', tr: 'ahadukum', id: 'salah seorang dari kalian', type: 'Isim' },
+                        { ar: 'حَتَّى', tr: 'hattâ', id: 'sampai / hingga', type: 'Harf Ghayah' },
+                        { ar: 'يُحِبَّ', tr: 'yuhibba', id: 'dia mencintai (kebaikan)', type: 'Fi’il Mudhari’' },
+                        { ar: 'لِأَخِيهِ', tr: 'li-akhîhi', id: 'untuk saudaranya', type: 'Jar wa Majrur' },
+                        { ar: 'مَا', tr: 'mâ', id: 'apa yang', type: 'Isim Maushul' },
+                        { ar: 'يُحِبُّ', tr: 'yuhibbu', id: 'ia cintai', type: 'Fi’il Mudhari’' },
+                        { ar: 'لِنَفْسِهِ', punct: '»', tr: 'linafsihi', id: 'untuk dirinya sendiri', type: 'Jar wa Majrur' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Penghalang Kesempurnaan Iman',
@@ -410,7 +611,38 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 7 • Perawi: Abdullah bin ‘Amr bin al-‘Ash',
                   title: 'Keutamaan Akhlak yang Mulia',
                   shortText:
-                    'Abdullah bin ‘Amr bin al-‘Ash meriwayatkan bahwa Rasulullah bukanlah orang yang berbuat buruk maupun yang sengaja berbuat buruk, dan orang yang paling baik adalah yang paling baik akhlaknya.',
+                    'Abdullah bin ‘Amr bin al-‘Ash meriwayatkan bahwa Rasulullah bukanlah orang yang berbuat buruk maupun yang sengaja berbuat buruk, dan orang yang paling baik adalah yang paling baik akhlaknya. Dengarkan haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h7',
+                      label: 'Hadits ke-7 • Akhlak Mulia',
+                      arabic:
+                        'عَنْ عَبْدِ اللهِ بْنِ عَمْرٍو رَضِيَ اللهُ عَنْهُمَا قَالَ: «لَمْ يَكُنِ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَاحِشًا وَلَا مُتَفَحِّشًا وَكَانَ يَقُولُ: إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا»',
+                      audioText:
+                        'عَنْ عَبْدِ اللهِ بْنِ عَمْرٍو رَضِيَ اللهُ عَنْهُمَا قَالَ لَمْ يَكُنِ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ فَاحِشًا وَلَا مُتَفَحِّشًا وَكَانَ يَقُولُ إِنَّ مِنْ خِيَارِكُمْ أَحْسَنَكُمْ أَخْلَاقًا',
+                      translation:
+                        'Dari Abdullah bin ‘Amr radhiyallahu ‘anhuma, ia bertutur, "Bukanlah Nabi shallallahu ‘alaihi wa sallam itu seorang yang berbuat buruk dan bukan pula yang sengaja berbuat buruk." Dahulu beliau pernah bersabda, "Sesungguhnya orang yang paling baik di antara kalian adalah yang paling baik akhlaknya."',
+                      footnote:
+                        'Dikeluarkan oleh Bukhari dalam kitab al-Manaqib bab: Sifat Nabi no. 3559, Muslim dalam kitab al-Fadhail bab: Sangat pemalunya beliau no. 2321.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'عَبْدِ اللهِ بْنِ عَمْرٍو', tr: '‘Abdillâhi bni ‘Amrin', id: 'Abdullah bin ‘Amr bin al-‘Ash', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُمَا', tr: 'radhiyallâhu ‘anhumâ', id: 'semoga Allah meridhai keduanya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ': «', tr: 'qâla', id: 'bertutur / berkata', type: 'Fi’il Madhi' },
+                        { ar: 'لَمْ يَكُنِ', tr: 'lam yakuni', id: 'bukanlah', type: 'Fi’il Naqish' },
+                        { ar: 'النَّبِيُّ', tr: 'an-Nabiyyu', id: 'Nabi', type: 'Isim' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'فَاحِشًا', tr: 'fâhisyan', id: 'orang yang berbuat buruk (keji)', type: 'Kosakata Hadits' },
+                        { ar: 'وَلَا', tr: 'wa lâ', id: 'dan bukan pula', type: 'Harf Nafi' },
+                        { ar: 'مُتَفَحِّشًا', tr: 'mutafahhisyan', id: 'orang yang sengaja berbuat buruk', type: 'Kosakata Hadits' },
+                        { ar: 'وَكَانَ يَقُولُ', punct: ':', tr: 'wa kâna yaqûlu', id: 'dan dahulu beliau bersabda', type: 'Fi’il Mudhari’' },
+                        { ar: 'إِنَّ', tr: 'inna', id: 'sesungguhnya', type: 'Harf Taukid' },
+                        { ar: 'مِنْ خِيَارِكُمْ', tr: 'min khiyârikum', id: 'di antara orang terbaik kalian adalah', type: 'Frasa Hadits' },
+                        { ar: 'أَحْسَنَكُمْ', tr: 'ahsanakum', id: 'yang paling baik', type: 'Isim Tafdhil' },
+                        { ar: 'أَخْلَاقًا', punct: '»', tr: 'akhlâqan', id: 'akhlaknya', type: 'Tamyiz' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Al-Fahisy',
@@ -439,7 +671,34 @@ export const kelas6Data: ClassConfig = {
                   badge: 'Hadits 8 • Perawi: Imran bin Hushain',
                   title: 'Keutamaan Sifat Malu (Al-Haya’)',
                   shortText:
-                    'Dalam riwayat Imran bin Hushain, sifat malu (al-haya’) tidaklah mendatangkan kecuali kebaikan. Malu adalah kunci kebaikan yang menjauhkan seseorang dari akhlak tercela dan ucapan jelek.',
+                    'Dalam riwayat Imran bin Hushain, sifat malu (al-haya’) tidaklah mendatangkan kecuali kebaikan. Malu adalah kunci kebaikan yang menjauhkan seseorang dari akhlak tercela dan ucapan jelek. Dengarkan lafaz haditsnya:',
+                  perKataSentences: [
+                    {
+                      id: 'k6-h8',
+                      label: 'Hadits ke-8 • Keutamaan Sifat Malu',
+                      arabic:
+                        'عَنْ عِمْرَانَ بْنِ حُصَيْنٍ رَضِيَ اللهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ: «الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ»',
+                      audioText:
+                        'عَنْ عِمْرَانَ بْنِ حُصَيْنٍ رَضِيَ اللهُ عَنْهُمَا قَالَ قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ الْحَيَاءُ لَا يَأْتِي إِلَّا بِخَيْرٍ',
+                      translation:
+                        'Dari Imran bin Hushain radhiyallahu ‘anhuma beliau berkata, Rasulullah shallallahu ‘alaihi wa sallam bersabda, "Malu tidaklah mendatangkan kecuali kebaikan."',
+                      footnote:
+                        'Dikeluarkan oleh Bukhari dalam kitab al-Adab, bab: Malu nomor 6117, Muslim dalam kitab al-Iman, bab: "Jumlah cabang keimanan, yang tertinggi dari cabang tersebut, yang paling rendahnya dan keutamaan malu, serta keberadaan malu sebagai bagian dari keimanan" nomor 37.',
+                      words: [
+                        { ar: 'عَنْ', tr: '‘an', id: 'dari', type: 'Harf Jar' },
+                        { ar: 'عِمْرَانَ بْنِ حُصَيْنٍ', tr: '‘Imrâna bni Hushaynin', id: 'Imran bin Hushain', type: 'Perawi Hadits' },
+                        { ar: 'رَضِيَ اللهُ عَنْهُمَا', tr: 'radhiyallâhu ‘anhumâ', id: 'semoga Allah meridhai keduanya', type: 'Doa Sahabat' },
+                        { ar: 'قَالَ', punct: ':', tr: 'qâla', id: 'beliau berkata', type: 'Fi’il Madhi' },
+                        { ar: 'قَالَ رَسُولُ اللهِ', tr: 'qâla Rasûlullâhi', id: 'Rasulullah bersabda', type: 'Sanad Hadits' },
+                        { ar: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', punct: ': «', tr: 'shallallâhu ‘alayhi wa sallam', id: 'semoga shalawat dan salam tercurah atas beliau', type: 'Shalawat Nabi' },
+                        { ar: 'الْحَيَاءُ', tr: 'al-hayâ’u', id: 'sifat malu', type: 'Kosakata Hadits' },
+                        { ar: 'لَا', tr: 'lâ', id: 'tidaklah', type: 'Harf Nafi' },
+                        { ar: 'يَأْتِي', tr: 'ya’tî', id: 'mendatangkan', type: 'Fi’il Mudhari’' },
+                        { ar: 'إِلَّا', tr: 'illâ', id: 'kecuali', type: 'Adat Istitsna’' },
+                        { ar: 'بِخَيْرٍ', punct: '»', tr: 'bikhayrin', id: 'dengan kebaikan', type: 'Jar wa Majrur' }
+                      ]
+                    }
+                  ],
                   points: [
                     {
                       label: 'Makna Al-Haya’',

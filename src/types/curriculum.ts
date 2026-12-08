@@ -46,8 +46,10 @@ export interface ArabicWord {
 
 export interface ArabicSentence {
   id: string;
+  label?: string;
   arabic: string;
   translation: string;
+  footnote?: string;
   audioText?: string;
   words: ArabicWord[];
 }

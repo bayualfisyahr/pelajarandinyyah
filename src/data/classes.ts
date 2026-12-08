@@ -11,7 +11,7 @@ export interface ClassSummary {
 export const CLASS_SUMMARIES: ClassSummary[] = [
   {
     id: 'kelas5',
-    token: 'KELAS5',
+    token: 'bilalbinrabah',
     name: 'Kelas 5',
     badge: 'SAS 2026 • Kelas 5',
     description:
@@ -19,7 +19,7 @@ export const CLASS_SUMMARIES: ClassSummary[] = [
   },
   {
     id: 'kelas6',
-    token: 'KELAS6',
+    token: 'zaidbintsabit',
     name: 'Kelas 6',
     badge: 'SAS 2026 • Kelas 6',
     description:
@@ -27,23 +27,21 @@ export const CLASS_SUMMARIES: ClassSummary[] = [
   }
 ];
 
+export function findClassById(classId: string): ClassSummary | undefined {
+  const normalized = classId.trim().toLowerCase();
+  if (!normalized) return undefined;
+  return CLASS_SUMMARIES.find((cls) => cls.id.toLowerCase() === normalized);
+}
+
 export function findClassByToken(rawToken: string): ClassSummary | undefined {
-  const normalized = rawToken.trim().toUpperCase().replace(/\s+/g, '');
+  const normalized = rawToken.trim().toLowerCase().replace(/\s+/g, '');
   if (!normalized) return undefined;
 
-  return CLASS_SUMMARIES.find((cls) => {
-    const tokenMatch = cls.token.toUpperCase() === normalized;
-    const idMatch = cls.id.toUpperCase() === normalized;
-    // Allow convenient shorthand like "5" -> KELAS5, "6" -> KELAS6
-    const shortMatch =
-      (normalized === '5' && cls.id === 'kelas5') ||
-      (normalized === '6' && cls.id === 'kelas6');
-    return tokenMatch || idMatch || shortMatch;
-  });
+  return CLASS_SUMMARIES.find((cls) => cls.token.toLowerCase() === normalized);
 }
 
 export async function loadClassById(classId: string): Promise<ClassConfig | undefined> {
-  const summary = findClassByToken(classId);
+  const summary = findClassById(classId) ?? findClassByToken(classId);
   const targetId = summary?.id ?? classId.trim().toLowerCase();
 
   if (targetId === 'kelas5') {
